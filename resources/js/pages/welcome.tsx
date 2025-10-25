@@ -39,6 +39,7 @@ export default function Welcome(): JSX.Element {
             return () => clearTimeout(timer)
         }
     }, [flash?.success])
+    
     return (
         <div className="flex h-screen items-center justify-center bg-gray-800 px-4">
             <div className="w-full max-w-lg text-center">
