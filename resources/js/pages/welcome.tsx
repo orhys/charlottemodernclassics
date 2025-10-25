@@ -41,56 +41,77 @@ export default function Welcome(): JSX.Element {
     }, [flash?.success])
 
     return (
-        <div className="flex h-screen items-center justify-center bg-gray-800 px-4">
-            <div className="w-full max-w-lg text-center">
-                {flash?.success && visible ? (
-                    // ✅ Animated success message
-                    <div
-                        className={`transition-opacity duration-700 ease-in-out ${
-                            visible ? 'opacity-100' : 'opacity-0'
-                        } rounded border border-green-300 bg-green-100 p-2 text-green-800 text-md font-normal`}
-                    >
-                        {flash.success}
-                    </div>
-                ) : (
-                    // 📨 Form shown only when not successful
-                    <form
-                        onSubmit={handleSubmit}
-                        className={`flex gap-x-4 justify-center transition-opacity duration-700 ease-in-out ${
-                            visible ? 'opacity-0 pointer-events-none' : 'opacity-100'
-                        }`}
-                    >
-                        <div className="flex-1 max-w-xs">
-                            <label htmlFor="email-address" className="sr-only">
-                                Email address
-                            </label>
-                            <input
-                                id="email-address"
-                                type="email"
-                                value={data.email}
-                                onChange={(e) => setData('email', e.target.value)}
-                                className="min-w-0 w-full rounded-md bg-white/5 px-3.5 py-2 text-base text-white outline-1 -outline-offset-1 outline-white/10 placeholder:text-gray-500 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-500 sm:text-sm/6"
-                                pattern="^[^\s@]+@[^\s@]+\.[^\s@]{2,}$"  // rudimentary dot-TLD check
-                                title="Please enter a valid email like name@example.com"
-                                placeholder="you@example.com"
-                                autoComplete="email"
-                                required
-                            />
-                            {errors.email && (
-                                <div className="mt-1 text-sm text-red-400">{errors.email}</div>
-                            )}
-                        </div>
-
-                        <button
-                            type="submit"
-                            disabled={processing}
-                            className="flex-none rounded-md bg-indigo-500 px-3.5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-indigo-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 disabled:opacity-60"
+        <div className="flex h-screen items-center justify-center bg-emerald-950 px-4">
+            <div className="flex flex-col gap-y-10 items-center w-1/4">
+                <div className="flex flex-col gap-y-6">
+                    <p className="text-4xl font-black text-orange-50">
+                        Join Our Newsletter
+                    </p>
+                    <p className="text-md font-normal text-orange-50">
+                        Be first to hear about car meets, convoys, garage
+                        nights, and track days—plus hand-picked listings and
+                        build spotlights.
+                    </p>
+                </div>
+                <div className="w-full max-w-lg text-center">
+                    {flash?.success && visible ? (
+                        // ✅ Animated success message
+                        <div
+                            className={`transition-opacity duration-700 ease-in-out ${
+                                visible ? 'opacity-100' : 'opacity-0'
+                            } text-md rounded border border-green-300 bg-green-100 p-2 font-normal text-green-800`}
                         >
-                            {processing ? 'Sending...' : 'Submit'}
-                        </button>
-                    </form>
-                )}
+                            {flash.success}
+                        </div>
+                    ) : (
+                        // 📨 Form shown only when not successful
+                        <form
+                            onSubmit={handleSubmit}
+                            className={`flex justify-center gap-x-4 transition-opacity duration-700 ease-in-out ${
+                                visible
+                                    ? 'pointer-events-none opacity-0'
+                                    : 'opacity-100'
+                            }`}
+                        >
+                            <div className="max-w-xs flex-1">
+                                <label
+                                    htmlFor="email-address"
+                                    className="sr-only"
+                                >
+                                    Email address
+                                </label>
+                                <input
+                                    id="email-address"
+                                    type="email"
+                                    value={data.email}
+                                    onChange={(e) =>
+                                        setData('email', e.target.value)
+                                    }
+                                    className="w-full min-w-0 rounded-md bg-white/5 px-3.5 py-2 text-base text-white outline-1 -outline-offset-1 outline-white/10 placeholder:text-orange-50 focus:outline-2 focus:-outline-offset-2 focus:outline-emerald-800 sm:text-sm/6"
+                                    pattern="^[^\s@]+@[^\s@]+\.[^\s@]{2,}$" // rudimentary dot-TLD check
+                                    title="Please enter a valid email like name@example.com"
+                                    placeholder="you@example.com"
+                                    autoComplete="email"
+                                    required
+                                />
+                                {errors.email && (
+                                    <div className="mt-1 text-sm text-red-400">
+                                        {errors.email}
+                                    </div>
+                                )}
+                            </div>
+
+                            <button
+                                type="submit"
+                                disabled={processing}
+                                className="flex-none rounded-md bg-emerald-800 px-3.5 py-2.5 text-sm font-semibold text-orange-50 shadow-xs hover:bg-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 disabled:opacity-60"
+                            >
+                                {processing ? 'Sending...' : 'Sign Up'}
+                            </button>
+                        </form>
+                    )}
+                </div>
             </div>
         </div>
-    )
+    );
 }
