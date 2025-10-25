@@ -10,7 +10,11 @@ Route::get('/', function () {
 
 Route::post('/', function (Request $request) {
     $validated = $request->validate([
-        'email' => 'required|email',
+        // RFC format + DNS record check
+        'email' => ['required', 'email:rfc,dns', 'unique:newsletter_signups,email'],
+    ], [
+        'email.email' => 'Please enter a valid email address.',
+        'email.unique' => 'This email is already subscribed.',
     ]);
 
     NewsletterSignup::create(['email' => $validated['email']]);

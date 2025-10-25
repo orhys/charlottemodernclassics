@@ -39,7 +39,7 @@ export default function Welcome(): JSX.Element {
             return () => clearTimeout(timer)
         }
     }, [flash?.success])
-    
+
     return (
         <div className="flex h-screen items-center justify-center bg-gray-800 px-4">
             <div className="w-full max-w-lg text-center">
@@ -70,6 +70,8 @@ export default function Welcome(): JSX.Element {
                                 value={data.email}
                                 onChange={(e) => setData('email', e.target.value)}
                                 className="min-w-0 w-full rounded-md bg-white/5 px-3.5 py-2 text-base text-white outline-1 -outline-offset-1 outline-white/10 placeholder:text-gray-500 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-500 sm:text-sm/6"
+                                pattern="^[^\s@]+@[^\s@]+\.[^\s@]{2,}$"  // rudimentary dot-TLD check
+                                title="Please enter a valid email like name@example.com"
                                 placeholder="you@example.com"
                                 autoComplete="email"
                                 required
