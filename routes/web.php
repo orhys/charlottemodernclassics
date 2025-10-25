@@ -2,6 +2,7 @@
 
 use Illuminate\Http\Request;
 use Inertia\Inertia;
+use App\Models\NewsletterSignup;
 
 Route::get('/', function () {
     return Inertia::render('welcome');
@@ -12,9 +13,7 @@ Route::post('/', function (Request $request) {
         'email' => 'required|email',
     ]);
 
-    // Example: store or send email (replace this with your logic)
-    // NewsletterSignup::create(['email' => $validated['email']]);
-    // or Mail::to('you@example.com')->send(new NewSignup($validated['email']));
+    NewsletterSignup::create(['email' => $validated['email']]);
 
     return back()->with('success', 'Thanks for joining the mailing list!');
 });
