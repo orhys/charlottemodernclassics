@@ -41,10 +41,17 @@ export default function Welcome(): JSX.Element {
     }, [flash?.success])
 
     return (
-        <div className="flex h-screen items-center justify-center bg-emerald-950 px-4">
-            <div className="flex flex-col gap-y-10 items-center w-1/4">
+        <div className="flex h-screen items-center justify-center bg-linear-to-b from-stone-700 to-stone-900 px-4">
+            <div className="flex flex-col gap-y-16 items-center w-1/4">
+                <div className="flex justify-center mb-4">
+                    <img
+                        src="https://charlotte-modern-classics.s3.us-east-1.amazonaws.com/logo/cmc-logo-cream.png" // update path to your logo
+                        alt="Charlotte Modern Classics Logo"
+                        className="w-auto"
+                    />
+                </div>
                 <div className="flex flex-col gap-y-6">
-                    <p className="text-4xl font-black text-orange-50">
+                    <p className="text-xl font-black text-orange-50">
                         Join Our Newsletter
                     </p>
                     <p className="text-md font-normal text-orange-50">
@@ -87,7 +94,7 @@ export default function Welcome(): JSX.Element {
                                     onChange={(e) =>
                                         setData('email', e.target.value)
                                     }
-                                    className="w-full min-w-0 rounded-md bg-white/5 px-3.5 py-2 text-base text-white outline-1 -outline-offset-1 outline-white/10 placeholder:text-orange-50 focus:outline-2 focus:-outline-offset-2 focus:outline-emerald-800 sm:text-sm/6"
+                                    className="w-full min-w-0 rounded-md bg-white/5 px-3.5 py-2 text-base text-white outline-1 -outline-offset-1 outline-white/10 placeholder:text-orange-50 focus:outline-2 focus:-outline-offset-2 focus:outline-stone-800 sm:text-sm/6"
                                     pattern="^[^\s@]+@[^\s@]+\.[^\s@]{2,}$" // rudimentary dot-TLD check
                                     title="Please enter a valid email like name@example.com"
                                     placeholder="you@example.com"
@@ -104,7 +111,7 @@ export default function Welcome(): JSX.Element {
                             <button
                                 type="submit"
                                 disabled={processing}
-                                className="flex-none rounded-md bg-emerald-800 px-3.5 py-2.5 text-sm font-semibold text-orange-50 shadow-xs hover:bg-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 disabled:opacity-60"
+                                className="flex-none rounded-md bg-stone-700 px-3.5 py-2.5 text-sm font-semibold text-orange-50 shadow-xs hover:bg-stone-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 disabled:opacity-60"
                             >
                                 {processing ? 'Sending...' : 'Sign Up'}
                             </button>
