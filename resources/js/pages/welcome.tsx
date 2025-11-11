@@ -125,7 +125,7 @@ export default function Welcome(): JSX.Element {
                                         onChange={(e) =>
                                             setData('consent', e.target.checked)
                                         }
-                                        className="mt-1 h-4 w-4 rounded border-gray-400 text-emerald-600 focus:ring-emerald-600"
+                                        className="mt-1 h-4 w-4 rounded text-orange-50 bg-stone-100 border-stone-400 focus:ring-stone-500 focus:ring-2 dark:focus:ring-stone-600 dark:ring-offset-stone-800  dark:bg-stone-700 dark:border-stone-600"
                                         required
                                     />
                                     <label
