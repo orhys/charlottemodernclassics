@@ -12,7 +12,7 @@ type PageProps = {
     }
 }
 
-export default function Welcome(): JSX.Element {
+export function Welcome(): JSX.Element {
     const { data, setData, post, processing, errors, reset } = useForm<FormData>({
         email: '',
     })
@@ -40,15 +40,15 @@ export default function Welcome(): JSX.Element {
     // Trigger fade-in when success flash appears
     useEffect(() => {
         if (flash?.success) {
-            setVisible(true)
-            const timer = setTimeout(() => setVisible(false), 4000) // fade-out after 4 s
-            return () => clearTimeout(timer)
+            setVisible(true);
+            const timer = setTimeout(() => setVisible(false), 4000); // fade-out after 4 s
+            return () => clearTimeout(timer);
         }
-    }, [flash?.success])
+    }, [flash?.success]);
 
     return (
         <div className="flex h-screen items-center justify-center bg-linear-to-b from-stone-700 to-stone-900 px-4">
-            <div className="flex flex-col gap-y-16 items-center w-1/4">
+            <div className="flex flex-col gap-y-10 items-center w-1/4">
                 <div className="flex justify-center mb-4">
                     <img
                         src="https://charlotte-modern-classics.s3.us-east-1.amazonaws.com/logo/cmc-logo-cream.png" // update path to your logo
@@ -87,27 +87,27 @@ export default function Welcome(): JSX.Element {
                             >
                                 <div className="flex gap-4">
                                     <div className="max-w-xs flex-1">
-                                    <label
-                                        htmlFor="email-address"
-                                        className="sr-only"
-                                    >
-                                        Email address
-                                    </label>
-                                    <input
-                                        id="email-address"
-                                        type="email"
-                                        value={data.email}
-                                        onChange={(e) =>
-                                            setData('email', e.target.value)
-                                        }
-                                        className="w-full min-w-0 rounded-md bg-white/5 px-3.5 py-2 text-base text-white outline-1 -outline-offset-1 outline-white/10 placeholder:text-orange-50 focus:outline-2 focus:-outline-offset-2 focus:outline-stone-800 sm:text-sm/6"
-                                        pattern="^[^\s@]+@[^\s@]+\.[^\s@]{2,}$" // rudimentary dot-TLD check
-                                        title="Please enter a valid email like name@example.com"
-                                        placeholder="you@example.com"
-                                        autoComplete="email"
-                                        required
-                                    />
-                                </div>
+                                        <label
+                                            htmlFor="email-address"
+                                            className="sr-only"
+                                        >
+                                            Email address
+                                        </label>
+                                        <input
+                                            id="email-address"
+                                            type="email"
+                                            value={data.email}
+                                            onChange={(e) =>
+                                                setData('email', e.target.value)
+                                            }
+                                            className="w-full min-w-0 rounded-md bg-white/5 px-3.5 py-2 text-base text-white outline-1 -outline-offset-1 outline-white/10 placeholder:text-orange-50 focus:outline-2 focus:-outline-offset-2 focus:outline-stone-800 sm:text-sm/6"
+                                            pattern="^[^\s@]+@[^\s@]+\.[^\s@]{2,}$" // rudimentary dot-TLD check
+                                            title="Please enter a valid email like name@example.com"
+                                            placeholder="you@example.com"
+                                            autoComplete="email"
+                                            required
+                                        />
+                                    </div>
                                     <button
                                         type="submit"
                                         disabled={processing}
