@@ -47,7 +47,7 @@ export default function Welcome(): JSX.Element {
     }, [flash?.success])
 
     return (
-        <div className="flex h-screen items-center justify-center bg-linear-to-b from-stone-700 to-stone-900 px-8">
+        <div className="flex h-dvh items-center justify-center bg-linear-to-b from-stone-700 to-stone-900 px-8">
             <div className="flex flex-col gap-y-10 items-center w-full md:w-1/2 xl:w-1/4">
                 <div className="flex justify-center mb-4">
                     <img
