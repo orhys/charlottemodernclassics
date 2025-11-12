@@ -2,12 +2,19 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class NewsletterSignup extends Model
 {
-    use HasFactory;
+    protected $fillable = [
+        'email','email_normalized','consent_at','consent_ip','user_agent',
+        'source','utm_source','utm_medium','utm_campaign',
+        'confirmed_at','unsubscribe_token'
+    ];
 
-    protected $fillable = ['email'];
+    protected $casts = [
+        'consent_at'   => 'datetime',
+        'confirmed_at' => 'datetime',
+    ];
 }
+
