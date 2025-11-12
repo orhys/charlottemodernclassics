@@ -218,7 +218,7 @@ registerForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> =>
 register.form = registerForm
 
 /**
-* @see routes/web.php:7
+* @see routes/web.php:8
 * @route '/'
 */
 export const home = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -232,7 +232,7 @@ home.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
-* @see routes/web.php:7
+* @see routes/web.php:8
 * @route '/'
 */
 home.url = (options?: RouteQueryOptions) => {
@@ -240,7 +240,7 @@ home.url = (options?: RouteQueryOptions) => {
 }
 
 /**
-* @see routes/web.php:7
+* @see routes/web.php:8
 * @route '/'
 */
 home.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -249,7 +249,7 @@ home.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 
 /**
-* @see routes/web.php:7
+* @see routes/web.php:8
 * @route '/'
 */
 home.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -258,7 +258,7 @@ home.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
 /**
-* @see routes/web.php:7
+* @see routes/web.php:8
 * @route '/'
 */
 const homeForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -267,7 +267,7 @@ const homeForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 })
 
 /**
-* @see routes/web.php:7
+* @see routes/web.php:8
 * @route '/'
 */
 homeForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -276,7 +276,7 @@ homeForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 })
 
 /**
-* @see routes/web.php:7
+* @see routes/web.php:8
 * @route '/'
 */
 homeForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -290,3 +290,77 @@ homeForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 })
 
 home.form = homeForm
+
+/**
+* @see routes/web.php:15
+* @route '/thanks'
+*/
+export const thanks = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: thanks.url(options),
+    method: 'get',
+})
+
+thanks.definition = {
+    methods: ["get","head"],
+    url: '/thanks',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see routes/web.php:15
+* @route '/thanks'
+*/
+thanks.url = (options?: RouteQueryOptions) => {
+    return thanks.definition.url + queryParams(options)
+}
+
+/**
+* @see routes/web.php:15
+* @route '/thanks'
+*/
+thanks.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: thanks.url(options),
+    method: 'get',
+})
+
+/**
+* @see routes/web.php:15
+* @route '/thanks'
+*/
+thanks.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: thanks.url(options),
+    method: 'head',
+})
+
+/**
+* @see routes/web.php:15
+* @route '/thanks'
+*/
+const thanksForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: thanks.url(options),
+    method: 'get',
+})
+
+/**
+* @see routes/web.php:15
+* @route '/thanks'
+*/
+thanksForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: thanks.url(options),
+    method: 'get',
+})
+
+/**
+* @see routes/web.php:15
+* @route '/thanks'
+*/
+thanksForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: thanks.url({
+        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+            _method: 'HEAD',
+            ...(options?.query ?? options?.mergeQuery ?? {}),
+        }
+    }),
+    method: 'get',
+})
+
+thanks.form = thanksForm

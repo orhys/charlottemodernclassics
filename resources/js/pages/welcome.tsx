@@ -3,6 +3,7 @@ import { useForm, usePage } from '@inertiajs/react'
 
 type FormData = {
     email: string
+    consent: boolean
 }
 
 type PageProps = {
@@ -15,6 +16,7 @@ type PageProps = {
 export default function Welcome(): JSX.Element {
     const { data, setData, post, processing, errors, reset } = useForm<FormData>({
         email: '',
+        consent: false,
     })
 
     const { flash } = usePage<PageProps>().props
@@ -117,7 +119,7 @@ export default function Welcome(): JSX.Element {
                                     </button>
                                 </div>
 
-                                <div className="flex items-center gap-2">
+                                <div className="flex gap-2">
                                     <input
                                         id="consent"
                                         type="checkbox"

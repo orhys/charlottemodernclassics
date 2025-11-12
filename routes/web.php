@@ -3,23 +3,29 @@
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use App\Models\NewsletterSignup;
+use App\Http\Controllers\NewsletterSignupController;
 
-Route::get('/', function () {
-    return Inertia::render('welcome');
-})->name('home');
+Route::get('/', fn () => Inertia::render('welcome'))->name('home');
 
-Route::post('/', function (Request $request) {
-    $validated = $request->validate([
-        // RFC format + DNS record check
-        'email' => ['required', 'email:rfc,dns', 'unique:newsletter_signups,email'],
-    ], [
-        'email.email' => 'Please enter a valid email address.',
-        'email.unique' => 'This email is already subscribed.',
-    ]);
+// per-IP throttle; you can tune "5,1" => 5 req/min
+Route::post('/', [NewsletterSignupController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('newsletter.store');
 
-    NewsletterSignup::create(['email' => $validated['email']]);
+Route::get('/thanks', fn() => Inertia::render('thanks'))->name('thanks');
 
-    return back()->with('success', 'Thanks for joining the mailing list!');
-});
+//Route::post('/', function (Request $request) {
+//    $validated = $request->validate([
+//        // RFC format + DNS record check
+//        'email' => ['required', 'email:rfc,dns', 'unique:newsletter_signups,email'],
+//    ], [
+//        'email.email' => 'Please enter a valid email address.',
+//        'email.unique' => 'This email is already subscribed.',
+//    ]);
+//
+//    NewsletterSignup::create(['email' => $validated['email']]);
+//
+//    return back()->with('success', 'Thanks for joining the mailing list!');
+//});
 
 require __DIR__.'/settings.php';
