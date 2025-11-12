@@ -16,7 +16,7 @@ return new class extends Migration
             $table->timestamp('consent_at')->nullable();
             $table->string('consent_ip', 45)->nullable();
             $table->string('user_agent')->nullable();
-            $table->string('source')->nullable();     // e.g. "join-landing"
+            $table->string('source')->nullable();     // e.g. "newsletter-signup-init"
             $table->string('utm_source')->nullable();
             $table->string('utm_campaign')->nullable();
             $table->string('utm_medium')->nullable();
