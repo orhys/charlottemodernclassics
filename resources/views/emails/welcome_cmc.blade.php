@@ -1,31 +1,48 @@
-{{--<x-mail::message>--}}
-{{--# Introduction--}}
-
-{{--The body of your message.--}}
-
-{{--<x-mail::button :url="''">--}}
-{{--Button Text--}}
-{{--</x-mail::button>--}}
-
-{{--Thanks,<br>--}}
-{{--{{ config('app.name') }}--}}
-{{--</x-mail::message>--}}
-
 @component('mail::message')
+    {{-- Logo / Brand --}}
+    <div style="text-align:center; margin-bottom: 24px;">
+        <img src="https://charlotte-modern-classics.s3.us-east-1.amazonaws.com/logo/cmc-logo-cream.png"
+             alt="Charlotte Modern Classics"
+             style="max-width: 180px; height: auto;">
+    </div>
+
     # Welcome to Charlotte Modern Classics
 
-    Thanks for joining, {{ $signup->email }}!
+    Hey {{ $signup->email }},
 
-    - Expect meet announcements, garage nights, and feature builds.
-    - Follow us on IG and Discord to never miss a drop.
+    Thanks for joining the CMC newsletter — you’re officially on the list. 🙌
 
-    @component('mail::button', ['url' => config('app.url')])
-        Visit Site
+    Here’s what you can expect:
+
+    - **Local meets & convoys** around Charlotte
+    - **Garage nights** and shop hangs
+    - **Track days & events** we’re showing up to
+    - **Build spotlights** from the community
+    - Occasional **hand-picked listings** and parts finds
+
+    @component('mail::button', ['url' => config('app.url') ?? 'https://charlottemodernclassics.com'])
+        Check Out CMC
     @endcomponent
 
-    If you didn’t sign up, you can ignore this email.
+    ### Help us land in your inbox
 
-    Thanks,<br>
-    Charlotte Modern Classics
+    To make sure you don’t miss anything:
+
+    1. Add **{{ config('mail.from.address') }}** to your contacts
+    2. Drag this email into your *Primary* tab (if you’re on Gmail)
+
+    ---
+
+    If you didn’t sign up for this, you can safely ignore this email.
+
+    Thanks for being part of the modern classics scene,
+    **Charlotte Modern Classics**
+
+    {{-- Unsubscribe hint (link will be your actual route) --}}
+    @if(! empty($signup->unsubscribe_token))
+        ---
+
+        If you’d rather not receive these emails, you can
+        [unsubscribe here]({{ config('app.url') }}/unsubscribe/{{ $signup->unsubscribe_token }}).
+    @endif
 @endcomponent
-
