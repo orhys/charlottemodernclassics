@@ -21,7 +21,7 @@ class WelcomeCmc extends Mailable
         return $this->subject('Welcome to Charlotte Modern Classics 🚗')
             ->from(config('mail.from.address'), config('mail.from.name'))
             // this renders HTML + auto plain-text, perfect for Postmark API
-            ->markdown('emails.cmc.welcome', [
+            ->markdown('emails.welcome_cmc', [
                 'signup' => $this->signup,
             ]);
     }
