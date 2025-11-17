@@ -19,7 +19,7 @@ class SendWelcomeEmail implements ShouldQueue
 
     public function handle(NewsletterSignedUp $event): void
     {
-        // ⬇️ load the model from the ID
+        // Look up the model by ID
         $signup = NewsletterSignup::find($event->signupId);
 
         if (! $signup) {
