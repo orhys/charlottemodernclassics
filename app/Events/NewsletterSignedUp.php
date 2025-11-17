@@ -9,10 +9,9 @@ class NewsletterSignedUp
 {
     use Dispatchable, SerializesModels;
 
-    public int $signupId;
-
-    public function __construct(int $signupId)
-    {
-        $this->signupId = $signupId;
+    public function __construct(
+        public int $signupId,
+    ) {
+        //
     }
 }

@@ -19,9 +19,9 @@ class SendWelcomeEmail implements ShouldQueue
 
     public function handle(NewsletterSignedUp $event): void
     {
+        // ⬇️ load the model from the ID
         $signup = NewsletterSignup::find($event->signupId);
 
-        // If somehow deleted between dispatch and handling, just bail gracefully
         if (! $signup) {
             Log::warning('[CMC] Signup not found for welcome email', [
                 'signup_id' => $event->signupId,
@@ -45,7 +45,7 @@ class SendWelcomeEmail implements ShouldQueue
     public function failed(NewsletterSignedUp $event, \Throwable $exception): void
     {
         Log::error('[CMC] SendWelcomeEmail failed', [
-            'signup_id' => $event->signupId,
+            'signup_id' => $event->signupId ?? null,
             'error' => $exception->getMessage(),
         ]);
     }
