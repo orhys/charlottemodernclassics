@@ -31,7 +31,7 @@ class SubscribeToNewsletter
         ]);
 
         // If you want double opt-in, emit a different event
-        NewsletterSignedUp::dispatch($signup);
+        NewsletterSignedUp::dispatch($signup->id);
 
         return $signup;
     }

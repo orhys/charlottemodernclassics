@@ -4,6 +4,7 @@ namespace App\Listeners;
 
 use App\Events\NewsletterSignedUp;
 use App\Mail\WelcomeCmc;
+use App\Models\NewsletterSignup;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Support\Facades\Log;
@@ -13,30 +14,38 @@ class SendWelcomeEmail implements ShouldQueue
 {
     use InteractsWithQueue;
 
-    /** Max retry attempts */
     public int $tries = 3;
-
-    /** Backoff between retries (seconds) */
     public array $backoff = [10, 60, 300];
 
     public function handle(NewsletterSignedUp $event): void
     {
+        $signup = NewsletterSignup::find($event->signupId);
+
+        // If somehow deleted between dispatch and handling, just bail gracefully
+        if (! $signup) {
+            Log::warning('[CMC] Signup not found for welcome email', [
+                'signup_id' => $event->signupId,
+            ]);
+            return;
+        }
+
         Log::info('[CMC] SendWelcomeEmail handling', [
-            'email' => $event->signup->email,
+            'email' => $signup->email,
+            'signup_id' => $signup->id,
         ]);
 
-        Mail::to($event->signup->email)
-            ->send(new WelcomeCmc($event->signup));
+        Mail::to($signup->email)->send(new WelcomeCmc($signup));
 
         Log::info('[CMC] Welcome email dispatched', [
-            'email' => $event->signup->email,
+            'email' => $signup->email,
+            'signup_id' => $signup->id,
         ]);
     }
 
     public function failed(NewsletterSignedUp $event, \Throwable $exception): void
     {
         Log::error('[CMC] SendWelcomeEmail failed', [
-            'email' => $event->signup->email,
+            'signup_id' => $event->signupId,
             'error' => $exception->getMessage(),
         ]);
     }
