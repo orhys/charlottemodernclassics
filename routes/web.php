@@ -4,6 +4,7 @@ use Illuminate\Http\Request;
 use Inertia\Inertia;
 use App\Models\NewsletterSignup;
 use App\Http\Controllers\NewsletterSignupController;
+use App\Mail\WelcomeCmc;
 
 Route::get('/', fn () => Inertia::render('welcome'))->name('home');
 
@@ -13,6 +14,14 @@ Route::post('/', [NewsletterSignupController::class, 'store'])
     ->name('newsletter.store');
 
 Route::get('/thanks', fn() => Inertia::render('thanks'))->name('thanks');
+
+Route::get('/preview-email', function () {
+    // grab the most recent signup, or fake one if none exist
+    $signup = NewsletterSignup::latest()->first()
+        ?? new NewsletterSignup(['email' => 'test@example.com']);
+
+    return new WelcomeCmc($signup);
+});
 
 //Route::post('/', function (Request $request) {
 //    $validated = $request->validate([
