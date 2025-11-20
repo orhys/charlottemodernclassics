@@ -6,7 +6,7 @@
              style="max-width: 180px; height: auto;">
     </div>
 
-    # Welcome to Charlotte Modern Classics
+    Welcome to Charlotte Modern Classics
 
     Hey {{ $signup->email }},
 
@@ -14,11 +14,11 @@
 
     Here’s what you can expect:
 
-    - **Local meets & convoys** around Charlotte
-    - **Garage nights** and shop hangs
-    - **Track days & events** we’re showing up to
-    - **Build spotlights** from the community
-    - Occasional **hand-picked listings** and parts finds
+    - Local meets & convoys** around Charlotte
+    - Garage nights and shop hangs
+    - Track days & events we’re showing up to
+    - Build spotlights from the community
+    - Occasional hand-picked listings and parts finds
 
     @component('mail::button', ['url' => config('app.url') ?? 'https://charlottemodernclassics.com'])
         Check Out CMC
