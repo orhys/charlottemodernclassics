@@ -15,12 +15,14 @@ Route::post('/', [NewsletterSignupController::class, 'store'])
 
 Route::get('/thanks', fn() => Inertia::render('thanks'))->name('thanks');
 
-Route::get('/preview-email', function () {
-    // grab the most recent signup, or fake one if none exist
-    $signup = NewsletterSignup::latest()->first()
-        ?? new NewsletterSignup(['email' => 'test@example.com']);
+Route::prefix('email/campaign/')->group(function () {
+    Route::get('/cmc-welcome', function () {
+        // grab the most recent signup, or fake one if none exist
+        $signup = NewsletterSignup::latest()->first()
+            ?? new NewsletterSignup(['email' => 'test@example.com']);
 
-    return new WelcomeCmc($signup);
+        return new WelcomeCmc($signup);
+    });
 });
 
 //Route::post('/', function (Request $request) {
