@@ -1,24 +1,33 @@
 @component('mail::message')
     {{-- Logo / Brand --}}
-    <div style="text-align:center; margin-bottom: 24px;">
+    <div style="text-align:center; margin-bottom: 64px;">
         <img src="https://charlotte-modern-classics.s3.us-east-1.amazonaws.com/logo/cmc-logo-cream.png"
              alt="Charlotte Modern Classics"
              style="max-width: 180px; height: auto;">
     </div>
 
-    Welcome to Charlotte Modern Classics
+    {{--Hey {{ $signup->email }},--}}
 
-    Hey {{ $signup->email }},
+{{--<div style="font-size: 26px; font-weight: bold; margin-bottom: 28px; text-align: center">--}}
+{{--    Welcome to Charlotte Modern Classics.--}}
+{{--</div>--}}
 
-    Thanks for joining the CMC newsletter — you’re officially on the list. 🙌
+<div style="text-align: center; font-size: 16px; margin-bottom: 28px">
+Thanks for joining the CMC newsletter — you’re officially on the list.
+</div>
 
+<div style="text-align: center;">
     Here’s what you can expect:
-
-    - Local meets & convoys** around Charlotte
-    - Garage nights and shop hangs
-    - Track days & events we’re showing up to
-    - Build spotlights from the community
-    - Occasional hand-picked listings and parts finds
+</div>
+<div style="justify-items: center">
+    <ul>
+        <li style="line-height: 30px; padding-left: 8px;">Local meets & convoys around Charlotte</li>
+        <li style="line-height: 30px; padding-left: 8px;">Garage nights and shop hangs</li>
+        <li style="line-height: 30px; padding-left: 8px;">Track days & events we’re showing up to</li>
+        <li style="line-height: 30px; padding-left: 8px;">Build spotlights from the community</li>
+        <li style="line-height: 30px; padding-left: 8px;">Occasional hand-picked listings and parts finds</li>
+    </ul>
+</div>
 
     @component('mail::button', ['url' => config('app.url') ?? 'https://charlottemodernclassics.com'])
         Check Out CMC
