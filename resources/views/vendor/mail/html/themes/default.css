@@ -80,7 +80,7 @@ img {
     -premailer-cellpadding: 0;
     -premailer-cellspacing: 0;
     -premailer-width: 100%;
-    background-color: #f1f1f1;
+    background-color: oklch(37.4% 0.01 67.558);
     margin: 0;
     padding: 0;
     width: 100%;
