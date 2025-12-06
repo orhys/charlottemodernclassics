@@ -184,7 +184,7 @@ Charlotte Modern Classics
 {{-- Social bar --}}
 <div style="text-align:center;margin-top:32px;margin-bottom:12px;">
 
-<div style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#DCC7A1;margin-bottom:14px;">
+<div style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#f1f1f1;margin-bottom:14px;">
 FOLLOW THE DRIVE
 </div>
 
