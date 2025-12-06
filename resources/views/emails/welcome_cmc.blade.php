@@ -60,7 +60,7 @@
 @component('mail::message')
 {{-- Hidden preview text for inboxes --}}
 <span style="display:none!important;visibility:hidden;opacity:0;height:0;width:0;overflow:hidden;mso-hide:all;">
-Welcome to Charlotte Modern Classics — your seat in the modern classic car scene is reserved.
+Welcome to Charlotte Modern Classics, your seat in the modern classic car scene is reserved.
 </span>
 
 {{-- Outer shell --}}
@@ -70,11 +70,11 @@ Welcome to Charlotte Modern Classics — your seat in the modern classic car sce
 <div style="background:linear-gradient(135deg,#2B1E17 0%,#1A120E 40%,#3C2A21 100%);padding:32px 24px 40px;border-radius:18px;color:#F8EEDC;">
 
 {{-- Top pill --}}
-<div style="text-align:center;margin-bottom:20px;">
-<span style="display:inline-block;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#C8A878;padding:4px 10px;border-radius:999px;border:1px solid rgba(200,168,120,0.5);background:rgba(43,30,23,0.6);">
-WELCOME TO THE GARAGE
-</span>
-</div>
+{{--<div style="text-align:center;margin-bottom:20px;">--}}
+{{--<span style="display:inline-block;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#C8A878;padding:4px 10px;border-radius:999px;border:1px solid rgba(200,168,120,0.5);background:rgba(43,30,23,0.6);">--}}
+{{--WELCOME TO THE GARAGE--}}
+{{--</span>--}}
+{{--</div>--}}
 
 {{-- Logo --}}
 <div style="text-align:center;margin-bottom:28px;">
@@ -85,15 +85,15 @@ style="max-width:200px;height:auto;display:block;margin:0 auto;">
 
 {{-- Headline --}}
 <div style="text-align:center;margin-bottom:18px;">
-<p style="margin:0;font-size:26px;line-height:1.3;font-weight:700;color:#F8EEDC;">
-You’re in. The key’s on the dash. 🔑
+<p style="margin:0;font-size:26px;line-height:1.3;font-weight:700;color:#F8EEDC;text-align:center">
+You’re in. The key’s on the dash.
 </p>
 </div>
 
 {{-- Subheadline --}}
 <div style="text-align:center;margin-bottom:22px;">
 <p style="margin:0;font-size:15px;line-height:1.6;color:#F8EEDC;">
-Thanks for joining the CMC newsletter — you’re officially on the list.
+Thanks for joining the CMC newsletter. You’re officially on the list.
 Expect stories, drives, and builds that make you want to grab the keys and go.
 </p>
 </div>
@@ -110,7 +110,7 @@ Here’s what you can look forward to:
 <ul style="list-style:none;padding:0;margin:14px 0 6px;">
 <li style="display:flex;align-items:flex-start;margin-bottom:10px;font-size:14px;line-height:1.5;color:#F8EEDC;">
 <span style="font-size:16px;margin-right:10px;">🚗</span>
-<span>Local meets &amp; convoys around Charlotte — curated routes and cars worth chasing.</span>
+<span>Local meets around Charlotte with curated routes and cars worth chasing.</span>
 </li>
 <li style="display:flex;align-items:flex-start;margin-bottom:10px;font-size:14px;line-height:1.5;color:#F8EEDC;">
 <span style="font-size:16px;margin-right:10px;">🛠️</span>
@@ -118,7 +118,7 @@ Here’s what you can look forward to:
 </li>
 <li style="display:flex;align-items:flex-start;margin-bottom:10px;font-size:14px;line-height:1.5;color:#F8EEDC;">
 <span style="font-size:16px;margin-right:10px;">🏁</span>
-<span>Track days &amp; events we’re showing up to — see what’s on the calendar before everyone else.</span>
+<span>Track days &amp; events we’re showing up to. See what’s on the calendar before everyone else.</span>
 </li>
 <li style="display:flex;align-items:flex-start;margin-bottom:10px;font-size:14px;line-height:1.5;color:#F8EEDC;">
 <span style="font-size:16px;margin-right:10px;">📸</span>
@@ -140,25 +140,25 @@ Step Into the CMC Garage
 </div>
 
 {{-- Inbox helper --}}
-<div style="background:rgba(26,18,14,0.85);border-radius:14px;padding:18px 16px;border:1px dashed rgba(200,168,120,0.45);margin:0 auto 20px;max-width:620px;box-sizing:border-box;">
-<p style="margin:0 0 4px;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#C8A878;">
-FIRST THINGS FIRST
-</p>
-<p style="margin:0 0 6px;font-size:15px;font-weight:600;color:#F8EEDC;">
-Help us land in your inbox — not your spam folder.
-</p>
-<ol style="margin:0;padding-left:18px;font-size:14px;line-height:1.6;color:#F8EEDC;">
-<li style="margin-bottom:6px;">
-Add <strong>{{ config('mail.from.address') }}</strong> to your contacts.
-</li>
-<li style="margin-bottom:6px;">
-If you’re on Gmail, drag this email into your <em>Primary</em> tab.
-</li>
-<li style="margin-bottom:0;">
-Hit reply and tell us what you’re driving (or what you’re chasing). We read everything.
-</li>
-</ol>
-</div>
+{{--<div style="background:rgba(26,18,14,0.85);border-radius:14px;padding:18px 16px;border:1px dashed rgba(200,168,120,0.45);margin:0 auto 20px;max-width:620px;box-sizing:border-box;">--}}
+{{--<p style="margin:0 0 4px;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#C8A878;">--}}
+{{--FIRST THINGS FIRST--}}
+{{--</p>--}}
+{{--<p style="margin:0 0 6px;font-size:15px;font-weight:600;color:#F8EEDC;">--}}
+{{--Help us land in your inbox — not your spam folder.--}}
+{{--</p>--}}
+{{--<ol style="margin:0;padding-left:18px;font-size:14px;line-height:1.6;color:#F8EEDC;">--}}
+{{--<li style="margin-bottom:6px;">--}}
+{{--Add <strong>{{ config('mail.from.address') }}</strong> to your contacts.--}}
+{{--</li>--}}
+{{--<li style="margin-bottom:6px;">--}}
+{{--If you’re on Gmail, drag this email into your <em>Primary</em> tab.--}}
+{{--</li>--}}
+{{--<li style="margin-bottom:0;">--}}
+{{--Hit reply and tell us what you’re driving (or what you’re chasing). We read everything.--}}
+{{--</li>--}}
+{{--</ol>--}}
+{{--</div>--}}
 
 {{-- Coming up next --}}
 <div style="background:rgba(26,18,14,0.85);border-radius:14px;padding:18px 16px;border:1px dashed rgba(200,168,120,0.45);margin:0 auto 20px;max-width:620px;box-sizing:border-box;">
