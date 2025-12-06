@@ -64,7 +64,7 @@ Welcome to Charlotte Modern Classics, your seat in the modern classic car scene 
 </span>
 
 {{-- Outer shell --}}
-<div style="max-width:800px;margin:0 auto;background-color:#2B1E17;border-radius:24px;padding:24px 20px 32px;box-shadow:0 18px 45px rgba(0,0,0,0.6);box-sizing:border-box;">
+{{--<div style="max-width:800px;margin:0 auto;background-color:#2B1E17;border-radius:24px;padding:24px 20px 32px;box-shadow:0 18px 45px rgba(0,0,0,0.6);box-sizing:border-box;">--}}
 
 {{-- Inner gradient container --}}
 <div style="background:linear-gradient(135deg,#2B1E17 0%,#1A120E 40%,#3C2A21 100%);padding:32px 24px 40px;border-radius:18px;color:#F8EEDC;">
@@ -193,7 +193,7 @@ FOLLOW THE DRIVE
 {{-- Instagram icon --}}
 <a href="https://instagram.com/charlottemodernclassics"
 style="display:inline-block;text-decoration:none;">
-<img src="https://charlotte-modern-classics.s3.us-east-1.amazonaws.com/email/icons/instagram-cream-flat.png"
+<img src="https://charlotte-modern-classics.s3.us-east-1.amazonaws.com/social/twitter.png"
 alt="Follow CMC on Instagram"
 style="display:block;width:28px;height:28px;">
 </a>
@@ -201,7 +201,7 @@ style="display:block;width:28px;height:28px;">
 {{-- Facebook icon --}}
 <a href="https://facebook.com/charlottemodernclassics"
 style="display:inline-block;text-decoration:none;">
-<img src="https://charlotte-modern-classics.s3.us-east-1.amazonaws.com/email/icons/facebook-cream-flat.png"
+<img src="https://charlotte-modern-classics.s3.us-east-1.amazonaws.com/social/facebook.png"
 alt="Follow CMC on Facebook"
 style="display:block;width:28px;height:28px;">
 </a>
@@ -225,6 +225,6 @@ If you didn’t sign up for this, you can safely ignore this email.
 @endif
 </div>
 
-</div>{{-- /outer shell --}}
+{{--</div>--}}{{-- /outer shell --}}
 @endcomponent
 
