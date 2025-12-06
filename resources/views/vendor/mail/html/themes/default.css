@@ -98,7 +98,7 @@ img {
 /* Header */
 
 .header {
-    padding: 0px 0;
+    padding: 25px 0;
     text-align: center;
 }
 
@@ -167,7 +167,7 @@ img {
     -premailer-cellpadding: 0;
     -premailer-cellspacing: 0;
     -premailer-width: 570px;
-    margin: 0 auto;
+    margin: 18px auto;
     padding: 0;
     text-align: center;
     width: 570px;

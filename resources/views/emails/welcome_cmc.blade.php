@@ -212,7 +212,7 @@ style="display:block;width:28px;height:28px;">
 </div>{{-- /inner gradient --}}
 
 {{-- Footer / unsubscribe --}}
-<div style="margin-top:18px;font-size:11px;line-height:1.6;color:#DCC7A1;text-align:center;">
+<div style="margin-top:18px;margin-bottom:18px;font-size:11px;line-height:1.6;color:#DCC7A1;text-align:center;">
 @if(! empty($signup->unsubscribe_token))
 If you didn’t sign up for this, you can safely ignore this email.<br>
 Prefer not to receive these emails? You can
