@@ -92,7 +92,7 @@ You’re in. The key’s on the dash.
 
 {{-- Subheadline --}}
 <div style="text-align:center;margin-bottom:22px;">
-<p style="margin:0;font-size:15px;line-height:1.6;color:#F8EEDC;">
+<p style="margin:0;font-size:15px;line-height:1.6;color:#F8EEDC;text-align:center;">
 Thanks for joining the CMC newsletter. You’re officially on the list.
 Expect stories, drives, and builds that make you want to grab the keys and go.
 </p>
@@ -110,23 +110,23 @@ Here’s what you can look forward to:
 <ul style="list-style:none;padding:0;margin:14px 0 6px;">
 <li style="display:flex;align-items:flex-start;margin-bottom:10px;font-size:14px;line-height:1.5;color:#F8EEDC;">
 <span style="font-size:16px;margin-right:10px;">🚗</span>
-<span>Local meets around Charlotte with curated routes and cars worth chasing.</span>
+<span>Local meets and cars &amp; coffee around Charlotte with curated routes.</span>
 </li>
 <li style="display:flex;align-items:flex-start;margin-bottom:10px;font-size:14px;line-height:1.5;color:#F8EEDC;">
 <span style="font-size:16px;margin-right:10px;">🛠️</span>
-<span>Garage nights &amp; shop hangs where the conversation is as good as the cars.</span>
+<span>Garage nights and shop hangs.</span>
 </li>
 <li style="display:flex;align-items:flex-start;margin-bottom:10px;font-size:14px;line-height:1.5;color:#F8EEDC;">
 <span style="font-size:16px;margin-right:10px;">🏁</span>
-<span>Track days &amp; events we’re showing up to. See what’s on the calendar before everyone else.</span>
+<span>Track days and events we’re showing up to.</span>
 </li>
 <li style="display:flex;align-items:flex-start;margin-bottom:10px;font-size:14px;line-height:1.5;color:#F8EEDC;">
 <span style="font-size:16px;margin-right:10px;">📸</span>
-<span>Build spotlights from the community — real cars, real stories, real miles.</span>
+<span>Enthusiasts build spotlights from members.</span>
 </li>
 <li style="display:flex;align-items:flex-start;margin-bottom:0;font-size:14px;line-height:1.5;color:#F8EEDC;">
 <span style="font-size:16px;margin-right:10px;">🔍</span>
-<span>Occasional hand-picked listings &amp; parts finds that fit the modern classics lane.</span>
+<span>Occasional hand-picked for sale or trade cars and parts finds.</span>
 </li>
 </ul>
 </div>
@@ -135,7 +135,7 @@ Here’s what you can look forward to:
 <div style="text-align:center;margin-bottom:24px;">
 <a href="{{ config('app.url') ?? 'https://charlottemodernclassics.com' }}"
 style="display:inline-block;background-color:#C8A878;color:#2B1E17;text-decoration:none;padding:12px 26px;border-radius:999px;font-size:14px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;box-shadow:0 10px 25px rgba(200,168,120,0.4);">
-Step Into the CMC Garage
+Step Into the<br>CMC Garage
 </a>
 </div>
 
@@ -166,8 +166,8 @@ Step Into the CMC Garage
 UP NEXT IN YOUR INBOX
 </p>
 <p style="margin:0;font-size:14px;line-height:1.6;color:#F8EEDC;">
-In our next email, we’ll share the origin story of Charlotte Modern Classics — plus a peek
-at the first community builds we’re lining up to feature.
+In our next email, we’ll share the origin story of Charlotte Modern Classics and a peek
+at member builds we’re lining up to feature.
 </p>
 </div>
 
