@@ -55,7 +55,7 @@ export default function Welcome(): JSX.Element {
                     <img
                         src="https://charlotte-modern-classics.s3.us-east-1.amazonaws.com/logo/cmc-logo-cream.png" // update path to your logo
                         alt="Charlotte Modern Classics Logo"
-                        className="w-auto"
+                        className="w-2xs"
                     />
                 </div>
                 <div className="flex flex-col gap-y-6">
