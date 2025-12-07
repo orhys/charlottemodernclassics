@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\NewsletterUnsubscribeController::__invoke
-* @see app/Http/Controllers/NewsletterUnsubscribeController.php:10
+* @see app/Http/Controllers/NewsletterUnsubscribeController.php:11
 * @route '/unsubscribe/{token}'
 */
 const NewsletterUnsubscribeController = (args: { token: string | number } | [token: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ NewsletterUnsubscribeController.definition = {
 
 /**
 * @see \App\Http\Controllers\NewsletterUnsubscribeController::__invoke
-* @see app/Http/Controllers/NewsletterUnsubscribeController.php:10
+* @see app/Http/Controllers/NewsletterUnsubscribeController.php:11
 * @route '/unsubscribe/{token}'
 */
 NewsletterUnsubscribeController.url = (args: { token: string | number } | [token: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -43,7 +43,7 @@ NewsletterUnsubscribeController.url = (args: { token: string | number } | [token
 
 /**
 * @see \App\Http\Controllers\NewsletterUnsubscribeController::__invoke
-* @see app/Http/Controllers/NewsletterUnsubscribeController.php:10
+* @see app/Http/Controllers/NewsletterUnsubscribeController.php:11
 * @route '/unsubscribe/{token}'
 */
 NewsletterUnsubscribeController.get = (args: { token: string | number } | [token: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -53,7 +53,7 @@ NewsletterUnsubscribeController.get = (args: { token: string | number } | [token
 
 /**
 * @see \App\Http\Controllers\NewsletterUnsubscribeController::__invoke
-* @see app/Http/Controllers/NewsletterUnsubscribeController.php:10
+* @see app/Http/Controllers/NewsletterUnsubscribeController.php:11
 * @route '/unsubscribe/{token}'
 */
 NewsletterUnsubscribeController.head = (args: { token: string | number } | [token: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -63,7 +63,7 @@ NewsletterUnsubscribeController.head = (args: { token: string | number } | [toke
 
 /**
 * @see \App\Http\Controllers\NewsletterUnsubscribeController::__invoke
-* @see app/Http/Controllers/NewsletterUnsubscribeController.php:10
+* @see app/Http/Controllers/NewsletterUnsubscribeController.php:11
 * @route '/unsubscribe/{token}'
 */
 const NewsletterUnsubscribeControllerForm = (args: { token: string | number } | [token: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -73,7 +73,7 @@ const NewsletterUnsubscribeControllerForm = (args: { token: string | number } | 
 
 /**
 * @see \App\Http\Controllers\NewsletterUnsubscribeController::__invoke
-* @see app/Http/Controllers/NewsletterUnsubscribeController.php:10
+* @see app/Http/Controllers/NewsletterUnsubscribeController.php:11
 * @route '/unsubscribe/{token}'
 */
 NewsletterUnsubscribeControllerForm.get = (args: { token: string | number } | [token: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -83,7 +83,7 @@ NewsletterUnsubscribeControllerForm.get = (args: { token: string | number } | [t
 
 /**
 * @see \App\Http\Controllers\NewsletterUnsubscribeController::__invoke
-* @see app/Http/Controllers/NewsletterUnsubscribeController.php:10
+* @see app/Http/Controllers/NewsletterUnsubscribeController.php:11
 * @route '/unsubscribe/{token}'
 */
 NewsletterUnsubscribeControllerForm.head = (args: { token: string | number } | [token: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

@@ -16,6 +16,7 @@ return [
 
     'postmark' => [
         'token' => env('POSTMARK_API_TOKEN'),
+        'message_stream' => env('POSTMARK_MESSAGE_STREAM', 'outbound'),
     ],
 
     'ses' => [
