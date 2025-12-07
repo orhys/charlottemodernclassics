@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\NewsletterSignup;
+use Illuminate\Support\Facades\Http;
 use Inertia\Inertia;
 
 class NewsletterUnsubscribeController extends Controller
@@ -20,16 +21,31 @@ class NewsletterUnsubscribeController extends Controller
             $signup->unsubscribed_at = now();
             $signup->save();
 
-            // OPTIONAL: also add them to Postmark suppression list here
-            // (only if you want Postmark to enforce suppression at the provider level)
-            /*
-            Http::withToken(config('services.postmark.token'))
-                ->post('https://api.postmarkapp.com/message-streams/outbound/suppressions', [
-                    'Suppressions' => [
-                        ['EmailAddress' => $signup->email],
-                    ],
-                ]);
-            */
+            // Add to Postmark suppression list
+            $serverToken   = config('services.postmark.token');
+            $messageStream = config('services.postmark.message_stream', 'outbound');
+
+            if ($serverToken) {
+                try {
+                    Http::withHeaders([
+                        'Accept' => 'application/json',
+                        'X-Postmark-Server-Token' => $serverToken,
+                    ])->post("https://api.postmarkapp.com/message-streams/{$messageStream}/suppressions", [
+                        'Suppressions' => [
+                            [
+                                'EmailAddress' => $signup->email,
+                                // Optional: 'SuppressionReason' => 'ManualUnsubscribe',
+                            ],
+                        ],
+                    ]);
+                } catch (\Throwable $e) {
+                    // Optional: log but don’t break the UX
+                    \Log::warning('Postmark suppression failed', [
+                        'email' => $signup->email,
+                        'error' => $e->getMessage(),
+                    ]);
+                }
+            }
         }
 
         return Inertia::render('unsubscribe', [
