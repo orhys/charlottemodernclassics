@@ -92,7 +92,7 @@ You’re in. The key’s on the dash.
 
 {{-- Subheadline --}}
 <div style="text-align:center;margin-bottom:22px;">
-<p style="margin:0;font-size:15px;line-height:1.6;color:#F8EEDC;text-align:center;">
+<p style="margin:0;font-size:15px;line-height:1.6;color:#F8EEDC;">
 Thanks for joining the CMC newsletter. You’re officially on the list.
 Expect stories, drives, and builds that make you want to grab the keys and go.
 </p>
@@ -135,7 +135,7 @@ Here’s what you can look forward to:
 <div style="text-align:center;margin-bottom:24px;">
 <a href="{{ config('app.url') ?? 'https://charlottemodernclassics.com' }}"
 style="display:inline-block;background-color:#C8A878;color:#2B1E17;text-decoration:none;padding:12px 26px;border-radius:999px;font-size:14px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;box-shadow:0 10px 25px rgba(200,168,120,0.4);">
-Step Into the<br>CMC Garage
+Step Into the CMC Garage
 </a>
 </div>
 
