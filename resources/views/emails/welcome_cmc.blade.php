@@ -67,7 +67,7 @@ Welcome to Charlotte Modern Classics, your seat in the modern classic car scene 
 {{--<div style="max-width:800px;margin:0 auto;background-color:#2B1E17;border-radius:24px;padding:24px 20px 32px;box-shadow:0 18px 45px rgba(0,0,0,0.6);box-sizing:border-box;">--}}
 
 {{-- Inner gradient container --}}
-<div style="background:linear-gradient(135deg,#2B1E17 0%,#1A120E 40%,#3C2A21 100%);padding:32px 24px 40px;color:#F8EEDC;">
+<div style="background:linear-gradient(#44403c 0%,#332f2d 40%,#1c1917 100%);;padding:32px 24px 40px;color:#F8EEDC;">
 
 {{-- Top pill --}}
 {{--<div style="text-align:center;margin-bottom:20px;">--}}
