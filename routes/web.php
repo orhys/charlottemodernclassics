@@ -5,6 +5,7 @@ use Inertia\Inertia;
 use App\Models\NewsletterSignup;
 use App\Http\Controllers\NewsletterSignupController;
 use App\Mail\WelcomeCmc;
+use App\Http\Controllers\NewsletterUnsubscribeController;
 
 Route::get('/', fn () => Inertia::render('welcome'))->name('home');
 
@@ -25,18 +26,7 @@ Route::prefix('email/campaign/')->group(function () {
     });
 });
 
-//Route::post('/', function (Request $request) {
-//    $validated = $request->validate([
-//        // RFC format + DNS record check
-//        'email' => ['required', 'email:rfc,dns', 'unique:newsletter_signups,email'],
-//    ], [
-//        'email.email' => 'Please enter a valid email address.',
-//        'email.unique' => 'This email is already subscribed.',
-//    ]);
-//
-//    NewsletterSignup::create(['email' => $validated['email']]);
-//
-//    return back()->with('success', 'Thanks for joining the mailing list!');
-//});
+Route::get('/unsubscribe/{token}', NewsletterUnsubscribeController::class)
+    ->name('newsletter.unsubscribe');
 
 require __DIR__.'/settings.php';

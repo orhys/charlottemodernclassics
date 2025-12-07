@@ -56,7 +56,6 @@
 {{--    @endif--}}
 {{--@endcomponent--}}
 
-
 @component('mail::message')
 {{-- Hidden preview text for inboxes --}}
 <span style="display:none!important;visibility:hidden;opacity:0;height:0;width:0;overflow:hidden;mso-hide:all;">
