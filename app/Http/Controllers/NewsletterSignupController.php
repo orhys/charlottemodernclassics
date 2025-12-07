@@ -24,6 +24,6 @@ class NewsletterSignupController extends Controller
         }
 
         return redirect()->route('thanks', ['email' => $signup->email])
-            ->with('success', 'Thanks for joining the mailing list!');
+            ->with('success', 'Thanks for signing up to receive our newsletters!');
     }
 }
