@@ -53,10 +53,33 @@ class GarageController extends Controller
 
         $vehicle->load('photos');
 
+        $heroPhotoUrl = $vehicle->primary_photo_url
+            ?? optional($vehicle->photos->first())->image_url;
 
-
-        return Inertia::render('Garage/Show', [
-            'vehicle' => $vehicle,
+        return Inertia::render('garage/show', [
+            'vehicle' => [
+                'id' => $vehicle->id,
+                'year' => $vehicle->year,
+                'make' => $vehicle->make,
+                'model' => $vehicle->model,
+                'trim' => $vehicle->trim,
+                'nickname' => $vehicle->nickname,
+                'status' => $vehicle->status,
+                'mileage' => $vehicle->mileage,
+                'purchase_date' => optional($vehicle->purchase_date)->toDateString(),
+                'primary_photo_url' => $vehicle->primary_photo_url,
+                'notes' => $vehicle->notes,
+                'hero_photo_url' => $heroPhotoUrl,
+            ],
+            'photos' => $vehicle->photos->map(function ($photo) {
+                return [
+                    'id' => $photo->id,
+                    'image_url' => $photo->image_url,
+                    'caption' => $photo->caption,
+                    'sort_order' => $photo->sort_order,
+                ];
+            }),
+            // 'valuations' => [] // later, when you wire valuations
         ]);
     }
 
@@ -64,8 +87,20 @@ class GarageController extends Controller
     {
         $this->authorizeVehicle($vehicle);
 
-        return Inertia::render('Garage/Edit', [
-            'vehicle' => $vehicle,
+        return Inertia::render('garage/edit', [
+            'vehicle' => [
+                'id' => $vehicle->id,
+                'year' => $vehicle->year,
+                'make' => $vehicle->make,
+                'model' => $vehicle->model,
+                'trim' => $vehicle->trim,
+                'nickname' => $vehicle->nickname,
+                'status' => $vehicle->status,
+                'mileage' => $vehicle->mileage,
+                'purchase_date' => optional($vehicle->purchase_date)->toDateString(),
+                'primary_photo_url' => $vehicle->primary_photo_url,
+                'notes' => $vehicle->notes,
+            ],
         ]);
     }
 
