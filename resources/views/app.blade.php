@@ -47,6 +47,12 @@
     @routes
 </head>
 <body class="font-sans antialiased">
+@if (app()->environment() !== 'production')
+    <div class="bg-amber-500 text-black text-xs text-center py-1">
+        You are viewing the DEV site.
+    </div>
+@endif
+
 @inertia
 </body>
 </html>
