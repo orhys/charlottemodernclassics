@@ -1,0 +1,109 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Vehicle;
+use Illuminate\Http\Request;
+use Inertia\Inertia;
+
+class GarageController extends Controller
+{
+    public function index(Request $request)
+    {
+        $vehicles = $request->user()
+            ->vehicles()
+            ->with('photos')
+            ->orderBy('created_at', 'desc')
+            ->get();
+
+        return Inertia::render('garage/index', [
+            'vehicles' => $vehicles,
+        ]);
+    }
+
+    public function create()
+    {
+        return Inertia::render('garage/create');
+    }
+
+    public function store(Request $request)
+    {
+        $data = $request->validate([
+            'year' => ['nullable', 'string', 'max:4'],
+            'make' => ['required', 'string', 'max:255'],
+            'model' => ['required', 'string', 'max:255'],
+            'trim' => ['nullable', 'string', 'max:255'],
+            'nickname' => ['nullable', 'string', 'max:255'],
+            'status' => ['required', 'string', 'in:owned,sold,researching,looking_to_buy'],
+            'mileage' => ['nullable', 'integer', 'min:0'],
+            'purchase_date' => ['nullable', 'date'],
+            'primary_photo_url' => ['nullable', 'url'],
+            'notes' => ['nullable', 'string'],
+        ]);
+
+        $request->user()->vehicles()->create($data);
+
+        return redirect()->route('garage.index')
+            ->with('flash', ['message' => 'Vehicle added to your garage.']);
+    }
+
+    public function show(Vehicle $vehicle)
+    {
+        $this->authorizeVehicle($vehicle);
+
+        $vehicle->load('photos');
+
+
+
+        return Inertia::render('Garage/Show', [
+            'vehicle' => $vehicle,
+        ]);
+    }
+
+    public function edit(Vehicle $vehicle)
+    {
+        $this->authorizeVehicle($vehicle);
+
+        return Inertia::render('Garage/Edit', [
+            'vehicle' => $vehicle,
+        ]);
+    }
+
+    public function update(Request $request, Vehicle $vehicle)
+    {
+        $this->authorizeVehicle($vehicle);
+
+        $data = $request->validate([
+            'year' => ['nullable', 'string', 'max:4'],
+            'make' => ['required', 'string', 'max:255'],
+            'model' => ['required', 'string', 'max:255'],
+            'trim' => ['nullable', 'string', 'max:255'],
+            'nickname' => ['nullable', 'string', 'max:255'],
+            'status' => ['required', 'string', 'in:owned,sold,researching,looking_to_buy'],
+            'mileage' => ['nullable', 'integer', 'min:0'],
+            'purchase_date' => ['nullable', 'date'],
+            'primary_photo_url' => ['nullable', 'url'],
+            'notes' => ['nullable', 'string'],
+        ]);
+
+        $vehicle->update($data);
+
+        return redirect()->route('garage.show', $vehicle)
+            ->with('flash', ['message' => 'Vehicle updated.']);
+    }
+
+    public function destroy(Vehicle $vehicle)
+    {
+        $this->authorizeVehicle($vehicle);
+
+        $vehicle->delete();
+
+        return redirect()->route('garage.index')
+            ->with('flash', ['message' => 'Vehicle removed from your garage.']);
+    }
+
+    protected function authorizeVehicle(Vehicle $vehicle): void
+    {
+        abort_unless(auth()->id() === $vehicle->user_id, 403);
+    }
+}

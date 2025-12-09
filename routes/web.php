@@ -1,11 +1,13 @@
 <?php
 
-use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+
 use Inertia\Inertia;
 use App\Models\NewsletterSignup;
 use App\Http\Controllers\NewsletterSignupController;
 use App\Mail\WelcomeCmc;
 use App\Http\Controllers\NewsletterUnsubscribeController;
+use App\Http\Controllers\GarageController;
 
 Route::get('/', fn () => Inertia::render('welcome'))->name('home');
 
@@ -28,5 +30,17 @@ Route::prefix('email/campaign/')->group(function () {
 
 Route::get('/unsubscribe/{token}', NewsletterUnsubscribeController::class)
     ->name('newsletter.unsubscribe');
+
+
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/garage', [GarageController::class, 'index'])->name('garage.index');
+    Route::get('/garage/vehicles/create', [GarageController::class, 'create'])->name('garage.create');
+    Route::post('/garage/vehicles', [GarageController::class, 'store'])->name('garage.store');
+
+    Route::get('/garage/vehicles/{vehicle}', [GarageController::class, 'show'])->name('garage.show');
+    Route::get('/garage/vehicles/{vehicle}/edit', [GarageController::class, 'edit'])->name('garage.edit');
+    Route::put('/garage/vehicles/{vehicle}', [GarageController::class, 'update'])->name('garage.update');
+    Route::delete('/garage/vehicles/{vehicle}', [GarageController::class, 'destroy'])->name('garage.destroy');
+});
 
 require __DIR__.'/settings.php';

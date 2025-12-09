@@ -49,4 +49,9 @@ class User extends Authenticatable
             'two_factor_confirmed_at' => 'datetime',
         ];
     }
+
+    public function vehicles()
+    {
+        return $this->hasMany(\App\Models\Vehicle::class);
+    }
 }
