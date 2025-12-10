@@ -1,5 +1,6 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, FormEvent, ChangeEvent } from 'react';
 import { Head, Link, useForm, usePage } from '@inertiajs/react';
+import { router } from '@inertiajs/react'
 import { route } from 'ziggy-js';
 
 interface Vehicle {
@@ -37,6 +38,55 @@ export default function Show() {
     const { vehicle, photos, flash } = props;
 
     const { delete: destroy, processing } = useForm();
+
+    const uploadForm = useForm<{
+        photos: File[] | null;
+    }>({
+        photos: null,
+    });
+
+    function handlePhotoInputChange(e: ChangeEvent<HTMLInputElement>) {
+        const files = e.target.files ? Array.from(e.target.files) : null;
+        uploadForm.setData('photos', files);
+    }
+
+    function handlePhotoUpload(e: FormEvent) {
+        e.preventDefault();
+        if (!uploadForm.data.photos || uploadForm.data.photos.length === 0) return;
+
+        uploadForm.post(route('garage.photos.store', vehicle.id), {
+            forceFormData: true,
+            preserveScroll: true,
+            onSuccess: () => {
+                uploadForm.reset('photos');
+            },
+        });
+    }
+
+    const handleSetPrimary = (photoId: number) => {
+        router.post(
+            route('garage.photos.primary', {
+                vehicle: vehicle.id,
+                photo: photoId,
+            }),
+            {},
+            {
+                preserveScroll: true,
+            },
+        );
+    };
+
+    const handleDeletePhoto = (photoId: number) => {
+        if (!confirm('Remove this photo?')) return;
+
+        router.delete(
+            route('garage.photos.destroy', {
+                vehicle: vehicle.id,
+                photo: photoId,
+            }),
+            { preserveScroll: true },
+        );
+    };
 
     const [isLightboxOpen, setIsLightboxOpen] = useState(false);
     const [activeIndex, setActiveIndex] = useState<number | null>(null);
@@ -232,6 +282,53 @@ export default function Show() {
                 {/* Photo gallery + valuations */}
                 <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] items-start">
                     {/* Gallery */}
+    {/*                <section className="space-y-4">*/}
+    {/*                    <div className="flex items-center justify-between">*/}
+    {/*                        <h2 className="text-sm font-semibold tracking-wide text-stone-100">*/}
+    {/*                            Photo Gallery*/}
+    {/*                        </h2>*/}
+    {/*                        <span className="text-[10px] uppercase tracking-[0.18em] text-stone-500">*/}
+    {/*  {photos.length} photo{photos.length === 1 ? '' : 's'}*/}
+    {/*</span>*/}
+    {/*                    </div>*/}
+
+    {/*                    {photos.length === 0 ? (*/}
+    {/*                        <div className="rounded-2xl border border-dashed border-stone-700 px-4 py-6 text-center text-xs text-stone-400">*/}
+    {/*                            No gallery images yet. Once you upload photos, they’ll show up here in a*/}
+    {/*                            swipeable gallery.*/}
+    {/*                        </div>*/}
+    {/*                    ) : (*/}
+    {/*                        <div*/}
+    {/*                            id="lightbox-gallery"*/}
+    {/*                            className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"*/}
+    {/*                        >*/}
+    {/*                            {photos.map((photo, index) => (*/}
+    {/*                                <button*/}
+    {/*                                    key={photo.id}*/}
+    {/*                                    type="button"*/}
+    {/*                                    onClick={() => openLightbox(index)}*/}
+    {/*                                    className="group block rounded-xl overflow-hidden border border-stone-800/80 bg-stone-900/60 focus:outline-none focus:ring-2 focus:ring-orange-400/80"*/}
+    {/*                                >*/}
+    {/*                                    <div className="aspect-[4/3]">*/}
+    {/*                                        <img*/}
+    {/*                                            src={photo.image_url}*/}
+    {/*                                            alt={photo.caption ?? `${vehicle.make} ${vehicle.model}`}*/}
+    {/*                                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"*/}
+    {/*                                        />*/}
+    {/*                                    </div>*/}
+    {/*                                    {photo.caption && (*/}
+    {/*                                        <div className="px-2 py-1">*/}
+    {/*                                            <p className="text-[10px] text-stone-300 truncate">*/}
+    {/*                                                {photo.caption}*/}
+    {/*                                            </p>*/}
+    {/*                                        </div>*/}
+    {/*                                    )}*/}
+    {/*                                </button>*/}
+    {/*                            ))}*/}
+    {/*                        </div>*/}
+    {/*                    )}*/}
+    {/*                </section>*/}
+
                     <section className="space-y-4">
                         <div className="flex items-center justify-between">
                             <h2 className="text-sm font-semibold tracking-wide text-stone-100">
@@ -242,42 +339,107 @@ export default function Show() {
     </span>
                         </div>
 
+                        {/* Upload form */}
+                        <form
+                            onSubmit={handlePhotoUpload}
+                            className="rounded-2xl border border-stone-800 bg-stone-950/80 px-4 py-3 flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between"
+                        >
+                            <div className="space-y-1">
+                                <p className="text-xs text-stone-200">Upload photos</p>
+                                <p className="text-[11px] text-stone-500">
+                                    Choose one or multiple images to add to this vehicle&apos;s gallery.
+                                </p>
+                                <input
+                                    type="file"
+                                    multiple
+                                    accept="image/*"
+                                    onChange={handlePhotoInputChange}
+                                    className="mt-2 text-xs text-stone-200"
+                                />
+                            </div>
+
+                            <div className="flex items-center gap-3 self-end sm:self-center">
+                                {uploadForm.progress && (
+                                    <span className="text-[11px] text-stone-300">
+          {uploadForm.progress.percentage}%
+        </span>
+                                )}
+                                <button
+                                    type="submit"
+                                    disabled={uploadForm.processing}
+                                    className="inline-flex items-center rounded-full px-4 py-1.5 text-xs font-semibold bg-orange-500 hover:bg-orange-400 disabled:opacity-50"
+                                >
+                                    Upload
+                                </button>
+                            </div>
+                        </form>
+
+                        {/* Thumbnails */}
                         {photos.length === 0 ? (
                             <div className="rounded-2xl border border-dashed border-stone-700 px-4 py-6 text-center text-xs text-stone-400">
                                 No gallery images yet. Once you upload photos, they’ll show up here in a
                                 swipeable gallery.
                             </div>
                         ) : (
-                            <div
-                                id="lightbox-gallery"
-                                className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"
-                            >
+                            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
                                 {photos.map((photo, index) => (
-                                    <button
+                                    <div
                                         key={photo.id}
-                                        type="button"
-                                        onClick={() => openLightbox(index)}
-                                        className="group block rounded-xl overflow-hidden border border-stone-800/80 bg-stone-900/60 focus:outline-none focus:ring-2 focus:ring-orange-400/80"
+                                        className="group rounded-xl overflow-hidden border border-stone-800/80 bg-stone-900/60 flex flex-col"
                                     >
-                                        <div className="aspect-[4/3]">
-                                            <img
-                                                src={photo.image_url}
-                                                alt={photo.caption ?? `${vehicle.make} ${vehicle.model}`}
-                                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
-                                            />
-                                        </div>
-                                        {photo.caption && (
-                                            <div className="px-2 py-1">
-                                                <p className="text-[10px] text-stone-300 truncate">
-                                                    {photo.caption}
-                                                </p>
+                                        <button
+                                            type="button"
+                                            onClick={() => openLightbox(index)}
+                                            className="block w-full"
+                                        >
+                                            <div className="aspect-[4/3]">
+                                                <img
+                                                    src={photo.image_url}
+                                                    alt={photo.caption ?? `${vehicle.make} ${vehicle.model}`}
+                                                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+                                                />
                                             </div>
-                                        )}
-                                    </button>
+                                        </button>
+
+                                        <div className="px-2 py-2 flex items-center justify-between gap-2">
+                                            <div className="min-w-0">
+                                                {photo.caption && (
+                                                    <p className="text-[10px] text-stone-300 truncate">
+                                                        {photo.caption}
+                                                    </p>
+                                                )}
+                                                {photo.is_primary && (
+                                                    <p className="text-[10px] text-emerald-400 mt-0.5">
+                                                        Primary photo
+                                                    </p>
+                                                )}
+                                            </div>
+
+                                            <div className="flex items-center gap-1">
+                                                {!photo.is_primary && (
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => handleSetPrimary(photo.id)}
+                                                        className="text-[10px] px-2 py-1 rounded-full border border-stone-700 text-stone-200 hover:border-orange-400 hover:text-orange-200"
+                                                    >
+                                                        Set primary
+                                                    </button>
+                                                )}
+                                                <button
+                                                    type="button"
+                                                    onClick={() => handleDeletePhoto(photo.id)}
+                                                    className="text-[10px] px-2 py-1 rounded-full border border-red-500/70 text-red-300 hover:bg-red-500/10"
+                                                >
+                                                    ✕
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
                                 ))}
                             </div>
                         )}
                     </section>
+
 
                     {/* Valuations placeholder */}
                     <section className="space-y-4">

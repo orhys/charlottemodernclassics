@@ -8,6 +8,7 @@ use App\Http\Controllers\NewsletterSignupController;
 use App\Mail\WelcomeCmc;
 use App\Http\Controllers\NewsletterUnsubscribeController;
 use App\Http\Controllers\GarageController;
+use App\Http\Controllers\VehiclePhotoController;
 
 Route::get('/', fn () => Inertia::render('welcome'))->name('home');
 
@@ -41,6 +42,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/garage/vehicles/{vehicle}/edit', [GarageController::class, 'edit'])->name('garage.edit');
     Route::put('/garage/vehicles/{vehicle}', [GarageController::class, 'update'])->name('garage.update');
     Route::delete('/garage/vehicles/{vehicle}', [GarageController::class, 'destroy'])->name('garage.destroy');
+
+    Route::post('/garage/vehicles/{vehicle}/photos', [VehiclePhotoController::class, 'store'])->name('garage.photos.store');
+    Route::post('/garage/vehicles/{vehicle}/photos/{photo}/primary', [VehiclePhotoController::class, 'setPrimary'])->name('garage.photos.primary');
+    Route::delete('/garage/vehicles/{vehicle}/photos/{photo}', [VehiclePhotoController::class, 'destroy'])->name('garage.photos.destroy');
 });
 
 require __DIR__.'/settings.php';

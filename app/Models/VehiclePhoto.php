@@ -10,9 +10,12 @@ class VehiclePhoto extends Model
     protected $fillable = [
         'vehicle_id',
         'image_url',
+        'path',
         'caption',
         'sort_order',
+        'is_primary',
     ];
+
 
     public function vehicle(): BelongsTo
     {

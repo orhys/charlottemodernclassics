@@ -51,10 +51,15 @@ class GarageController extends Controller
     {
         $this->authorizeVehicle($vehicle);
 
-        $vehicle->load('photos');
+        $vehicle->load(['photos' => function ($q) {
+            $q->orderBy('sort_order');
+        }]);
+
+        $primaryPhoto = $vehicle->photos->firstWhere('is_primary', true)
+            ?? $vehicle->photos->first();
 
         $heroPhotoUrl = $vehicle->primary_photo_url
-            ?? optional($vehicle->photos->first())->image_url;
+            ?? optional($primaryPhoto)->image_url;
 
         return Inertia::render('garage/show', [
             'vehicle' => [
@@ -77,6 +82,7 @@ class GarageController extends Controller
                     'image_url' => $photo->image_url,
                     'caption' => $photo->caption,
                     'sort_order' => $photo->sort_order,
+                    'is_primary' => (bool) $photo->is_primary,
                 ];
             }),
             // 'valuations' => [] // later, when you wire valuations
