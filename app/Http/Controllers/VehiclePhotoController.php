@@ -16,7 +16,7 @@ class VehiclePhotoController extends Controller
 
         $data = $request->validate([
             'photos'   => ['required', 'array'],
-            'photos.*' => ['image', 'max:5120'], // 5MB each
+            'photos.*' => ['image', 'max:12000'], // 12MB each
         ]);
 
         $existingMaxSort = (int) $vehicle->photos()->max('sort_order');
