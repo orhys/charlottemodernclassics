@@ -137,6 +137,19 @@ export default function Show() {
         return () => window.removeEventListener('keydown', onKeyDown);
     }, [isLightboxOpen, showNext, showPrev]);
 
+    // Prevent background scrolling when lightbox is open
+    useEffect(() => {
+        if (isLightboxOpen) {
+            document.body.style.overflow = 'hidden';
+        } else {
+            document.body.style.overflow = '';
+        }
+
+        return () => {
+            document.body.style.overflow = '';
+        };
+    }, [isLightboxOpen]);
+
     const statusLabel = vehicle.status.replace('_', ' ');
 
     const handleDelete = () => {
@@ -486,7 +499,7 @@ export default function Show() {
                 >
                     {/* Stop clicks on content from closing when clicking inside */}
                     <div
-                        className="relative max-w-5xl w-full px-4"
+                        className="relative w-full sm:max-w-5xl px-2 sm:px-4"
                         onClick={(e) => e.stopPropagation()}
                         onTouchStart={(e) => setTouchStartX(e.touches[0].clientX)}
                         onTouchMove={(e) => setTouchEndX(e.touches[0].clientX)}
@@ -511,7 +524,7 @@ export default function Show() {
                         <button
                             type="button"
                             onClick={closeLightbox}
-                            className="absolute -top-10 right-4 text-stone-200 text-sm px-3 py-1 rounded-full bg-stone-900/80 border border-stone-700 hover:bg-stone-800/90"
+                            className="absolute top-4 right-4 sm:-top-10 text-stone-200 text-sm px-3 py-1 rounded-full bg-stone-900/80 border border-stone-700 hover:bg-stone-800/90"
                         >
                             Close ✕
                         </button>
@@ -521,7 +534,7 @@ export default function Show() {
                             <button
                                 type="button"
                                 onClick={showPrev}
-                                className="absolute left-0 top-1/2 -translate-y-1/2 px-3 py-2 rounded-full bg-stone-900/80 border border-stone-700 text-stone-100 text-xs hover:bg-stone-800/90"
+                                className="absolute left-2 sm:left-0 top-1/2 -translate-y-1/2 px-3 py-2 rounded-full bg-stone-900/80 border border-stone-700 text-stone-100 text-xs hover:bg-stone-800/90"
                             >
                                 ‹
                             </button>
@@ -532,14 +545,14 @@ export default function Show() {
                             <button
                                 type="button"
                                 onClick={showNext}
-                                className="absolute right-0 top-1/2 -translate-y-1/2 px-3 py-2 rounded-full bg-stone-900/80 border border-stone-700 text-stone-100 text-xs hover:bg-stone-800/90"
+                                className="absolute right-2 sm:right-0 top-1/2 -translate-y-1/2 px-3 py-2 rounded-full bg-stone-900/80 border border-stone-700 text-stone-100 text-xs hover:bg-stone-800/90"
                             >
                                 ›
                             </button>
                         )}
 
                         {/* Image */}
-                        <div className="rounded-2xl overflow-hidden border border-stone-800 bg-stone-950">
+                        <div className="rounded-none sm:rounded-2xl overflow-hidden border-0 sm:border border-stone-800 bg-stone-950">
                             <div className="aspect-[16/9] bg-black">
                                 <img
                                     src={photos[activeIndex].image_url}
