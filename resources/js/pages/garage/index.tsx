@@ -28,9 +28,9 @@ export default function Index() {
                 <div className="flex items-center justify-between">
                     <div>
                         <h1 className="text-2xl font-black tracking-tight">My Garage</h1>
-                        <p className="text-sm text-stone-300">
-                            Document your rides — owned, sold, or still hunting.
-                        </p>
+                        {/* <p className="text-sm text-stone-300">
+                            Document your vehicle
+                        </p> */}
                     </div>
 
                     <Link
