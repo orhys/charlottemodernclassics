@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
+use Illuminate\Support\Str;
 
 class User extends Authenticatable
 {
@@ -48,6 +49,38 @@ class User extends Authenticatable
             'password' => 'hashed',
             'two_factor_confirmed_at' => 'datetime',
         ];
+    }
+
+    protected static function booted()
+    {
+        static::creating(function ($user) {
+            if ($user->garage_slug) {
+                return;
+            }
+
+            // Extract first name
+            $name = trim($user->name ?? '');
+            $firstName = $name
+                ? explode(' ', $name)[0]
+                : strstr($user->email, '@', true);
+
+            $base = Str::slug($firstName);
+
+            // Fallback if slug is empty
+            if (! $base) {
+                $base = 'garage';
+            }
+
+            $slug = $base;
+            $i = 1;
+
+            while (static::where('garage_slug', $slug)->exists()) {
+                $slug = "{$base}-{$i}";
+                $i++;
+            }
+
+            $user->garage_slug = $slug;
+        });
     }
 
     public function vehicles()
