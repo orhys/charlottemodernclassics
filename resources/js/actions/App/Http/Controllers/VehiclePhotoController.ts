@@ -81,7 +81,7 @@ store.form = storeForm
 
 /**
 * @see \App\Http\Controllers\VehiclePhotoController::setPrimary
-* @see app/Http/Controllers/VehiclePhotoController.php:48
+* @see app/Http/Controllers/VehiclePhotoController.php:87
 * @route '/garage/vehicles/{vehicle}/photos/{photo}/primary'
 */
 export const setPrimary = (args: { vehicle: number | { id: number }, photo: number | { id: number } } | [vehicle: number | { id: number }, photo: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -96,7 +96,7 @@ setPrimary.definition = {
 
 /**
 * @see \App\Http\Controllers\VehiclePhotoController::setPrimary
-* @see app/Http/Controllers/VehiclePhotoController.php:48
+* @see app/Http/Controllers/VehiclePhotoController.php:87
 * @route '/garage/vehicles/{vehicle}/photos/{photo}/primary'
 */
 setPrimary.url = (args: { vehicle: number | { id: number }, photo: number | { id: number } } | [vehicle: number | { id: number }, photo: number | { id: number } ], options?: RouteQueryOptions) => {
@@ -126,7 +126,7 @@ setPrimary.url = (args: { vehicle: number | { id: number }, photo: number | { id
 
 /**
 * @see \App\Http\Controllers\VehiclePhotoController::setPrimary
-* @see app/Http/Controllers/VehiclePhotoController.php:48
+* @see app/Http/Controllers/VehiclePhotoController.php:87
 * @route '/garage/vehicles/{vehicle}/photos/{photo}/primary'
 */
 setPrimary.post = (args: { vehicle: number | { id: number }, photo: number | { id: number } } | [vehicle: number | { id: number }, photo: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -136,7 +136,7 @@ setPrimary.post = (args: { vehicle: number | { id: number }, photo: number | { i
 
 /**
 * @see \App\Http\Controllers\VehiclePhotoController::setPrimary
-* @see app/Http/Controllers/VehiclePhotoController.php:48
+* @see app/Http/Controllers/VehiclePhotoController.php:87
 * @route '/garage/vehicles/{vehicle}/photos/{photo}/primary'
 */
 const setPrimaryForm = (args: { vehicle: number | { id: number }, photo: number | { id: number } } | [vehicle: number | { id: number }, photo: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -146,7 +146,7 @@ const setPrimaryForm = (args: { vehicle: number | { id: number }, photo: number 
 
 /**
 * @see \App\Http\Controllers\VehiclePhotoController::setPrimary
-* @see app/Http/Controllers/VehiclePhotoController.php:48
+* @see app/Http/Controllers/VehiclePhotoController.php:87
 * @route '/garage/vehicles/{vehicle}/photos/{photo}/primary'
 */
 setPrimaryForm.post = (args: { vehicle: number | { id: number }, photo: number | { id: number } } | [vehicle: number | { id: number }, photo: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -158,7 +158,7 @@ setPrimary.form = setPrimaryForm
 
 /**
 * @see \App\Http\Controllers\VehiclePhotoController::destroy
-* @see app/Http/Controllers/VehiclePhotoController.php:66
+* @see app/Http/Controllers/VehiclePhotoController.php:105
 * @route '/garage/vehicles/{vehicle}/photos/{photo}'
 */
 export const destroy = (args: { vehicle: number | { id: number }, photo: number | { id: number } } | [vehicle: number | { id: number }, photo: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -173,7 +173,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\VehiclePhotoController::destroy
-* @see app/Http/Controllers/VehiclePhotoController.php:66
+* @see app/Http/Controllers/VehiclePhotoController.php:105
 * @route '/garage/vehicles/{vehicle}/photos/{photo}'
 */
 destroy.url = (args: { vehicle: number | { id: number }, photo: number | { id: number } } | [vehicle: number | { id: number }, photo: number | { id: number } ], options?: RouteQueryOptions) => {
@@ -203,7 +203,7 @@ destroy.url = (args: { vehicle: number | { id: number }, photo: number | { id: n
 
 /**
 * @see \App\Http\Controllers\VehiclePhotoController::destroy
-* @see app/Http/Controllers/VehiclePhotoController.php:66
+* @see app/Http/Controllers/VehiclePhotoController.php:105
 * @route '/garage/vehicles/{vehicle}/photos/{photo}'
 */
 destroy.delete = (args: { vehicle: number | { id: number }, photo: number | { id: number } } | [vehicle: number | { id: number }, photo: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -213,7 +213,7 @@ destroy.delete = (args: { vehicle: number | { id: number }, photo: number | { id
 
 /**
 * @see \App\Http\Controllers\VehiclePhotoController::destroy
-* @see app/Http/Controllers/VehiclePhotoController.php:66
+* @see app/Http/Controllers/VehiclePhotoController.php:105
 * @route '/garage/vehicles/{vehicle}/photos/{photo}'
 */
 const destroyForm = (args: { vehicle: number | { id: number }, photo: number | { id: number } } | [vehicle: number | { id: number }, photo: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -228,7 +228,7 @@ const destroyForm = (args: { vehicle: number | { id: number }, photo: number | {
 
 /**
 * @see \App\Http\Controllers\VehiclePhotoController::destroy
-* @see app/Http/Controllers/VehiclePhotoController.php:66
+* @see app/Http/Controllers/VehiclePhotoController.php:105
 * @route '/garage/vehicles/{vehicle}/photos/{photo}'
 */
 destroyForm.delete = (args: { vehicle: number | { id: number }, photo: number | { id: number } } | [vehicle: number | { id: number }, photo: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

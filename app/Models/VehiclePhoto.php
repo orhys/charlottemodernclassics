@@ -9,8 +9,10 @@ class VehiclePhoto extends Model
 {
     protected $fillable = [
         'vehicle_id',
-        'image_url',
         'path',
+        'image_url',
+        'thumb_path',
+        'thumb_url',
         'caption',
         'sort_order',
         'is_primary',

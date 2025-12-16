@@ -16,27 +16,66 @@ class VehiclePhotoController extends Controller
 
         $data = $request->validate([
             'photos'   => ['required', 'array'],
-            'photos.*' => ['image', 'max:12000'], // 12MB each
+            'photos.*' => ['image', 'max:5120'], // 5MB each (Laravel KB)
         ]);
 
         $existingMaxSort = (int) $vehicle->photos()->max('sort_order');
 
+        $manager = new ImageManager(new Driver());
+
         foreach ($data['photos'] as $index => $file) {
-            $path = $file->store("garage/vehicles/{$vehicle->id}", 's3');
-            $url  = Storage::disk('s3')->url($path);
+            $baseDir = "garage/vehicles/{$vehicle->id}";
+            $ext = strtolower($file->getClientOriginalExtension() ?: 'jpg');
+
+            // Read once
+            $image = $manager->read($file->getPathname());
+
+            // FULL: constrain longest edge to 2000px (keeps quality, reduces size)
+            $full = clone $image;
+            $full->scaleDown(width: 2000, height: 2000);
+            $fullBytes = (string) $full->toJpeg(85); // consistent output
+
+            $fullName = uniqid('full_', true) . ".jpg";
+            $fullPath = "{$baseDir}/full/{$fullName}";
+
+            Storage::disk('s3')->put($fullPath, $fullBytes, [
+                'visibility' => 'public',
+                'ContentType' => 'image/jpeg',
+                'CacheControl' => 'public, max-age=31536000',
+            ]);
+
+            $fullUrl = Storage::disk('s3')->url($fullPath);
+
+            // THUMB: crop to a nice grid aspect (4:3) then resize (e.g. 600x450)
+            $thumb = clone $image;
+            $thumb->cover(600, 450); // center-crop
+            $thumbBytes = (string) $thumb->toJpeg(80);
+
+            $thumbName = uniqid('thumb_', true) . ".jpg";
+            $thumbPath = "{$baseDir}/thumb/{$thumbName}";
+
+            Storage::disk('s3')->put($thumbPath, $thumbBytes, [
+                'visibility' => 'public',
+                'ContentType' => 'image/jpeg',
+                'CacheControl' => 'public, max-age=31536000',
+            ]);
+
+            $thumbUrl = Storage::disk('s3')->url($thumbPath);
 
             $photo = $vehicle->photos()->create([
-                'path'       => $path,
-                'image_url'  => $url,
-                'caption'    => null,
+                'path'       => $fullPath,
+                'image_url'  => $fullUrl,     // full-size
+                'thumb_path' => $thumbPath,
+                'thumb_url'  => $thumbUrl,    // thumbnail
                 'sort_order' => $existingMaxSort + 1 + $index,
             ]);
 
-            // If this is the very first photo, make it primary by default
-            if (!$vehicle->primary_photo_url) {
-                $photo->is_primary = true;
-                $photo->save();
+            // If this is the first ever photo, set as primary
+            if (! $vehicle->primary_photo_url) {
+                $vehicle->photos()->update(['is_primary' => false]);
+                $photo->update(['is_primary' => true]);
 
+                // Use full for hero
                 $vehicle->primary_photo_url = $photo->image_url;
                 $vehicle->save();
             }

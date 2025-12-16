@@ -80,6 +80,7 @@ class GarageController extends Controller
             'photos' => $vehicle->photos->map(fn ($photo) => [
                 'id' => $photo->id,
                 'image_url' => $photo->image_url,
+                'thumb_url' => $photo->thumb_url,
                 'caption' => $photo->caption,
                 'sort_order' => $photo->sort_order,
                 'is_primary' => (bool) $photo->is_primary,

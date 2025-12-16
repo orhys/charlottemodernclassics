@@ -29,6 +29,7 @@ type Vehicle = {
 type Photo = {
     id: number;
     image_url: string;
+    thumb_url: string;
     caption: string | null;
     sort_order: number;
     is_primary: boolean;
@@ -139,6 +140,8 @@ export default function PublicShow() {
                                 src={vehicle.hero_photo_url}
                                 alt={`${vehicle.make} ${vehicle.model}`}
                                 className="w-full h-full object-cover"
+                                loading="eager"
+                                decoding="async"
                             />
                         ) : (
                             <div className="flex h-full items-center justify-center text-stone-600 text-xs uppercase tracking-[0.25em]">

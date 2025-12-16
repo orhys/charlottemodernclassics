@@ -23,6 +23,7 @@ type Vehicle = {
 type Photo = {
     id: number;
     image_url: string;
+    thumb_url: string;
     caption: string | null;
     sort_order: number;
     is_primary: boolean;
