@@ -91,4 +91,49 @@ class GarageController extends Controller
             ],
         ]);
     }
+
+    public function edit(Request $request, Vehicle $vehicle)
+    {
+        // Owner-only
+        abort_unless($request->user()->id === $vehicle->user_id, 403);
+
+        return Inertia::render('garage/edit', [
+            'vehicle' => [
+                'id' => $vehicle->id,
+                'year' => $vehicle->year,
+                'make' => $vehicle->make,
+                'model' => $vehicle->model,
+                'trim' => $vehicle->trim,
+                'nickname' => $vehicle->nickname,
+                'status' => $vehicle->status,
+                'mileage' => $vehicle->mileage,
+                'purchase_date' => optional($vehicle->purchase_date)->toDateString(),
+                'notes' => $vehicle->notes,
+            ],
+        ]);
+    }
+
+    public function update(Request $request, Vehicle $vehicle)
+    {
+        abort_unless($request->user()->id === $vehicle->user_id, 403);
+
+        $data = $request->validate([
+            'year' => ['nullable', 'string', 'max:4'],
+            'make' => ['required', 'string', 'max:255'],
+            'model' => ['required', 'string', 'max:255'],
+            'trim' => ['nullable', 'string', 'max:255'],
+            'nickname' => ['nullable', 'string', 'max:255'],
+            'status' => ['required', 'string', 'in:owned,sold,researching,looking_to_buy'],
+            'mileage' => ['nullable', 'integer', 'min:0'],
+            'purchase_date' => ['nullable', 'date'],
+            'notes' => ['nullable', 'string'],
+        ]);
+
+        $vehicle->update($data);
+
+        return redirect()
+            ->route('garage.show', $vehicle)
+            ->with('flash', ['message' => 'Vehicle updated.']);
+    }
+
 }

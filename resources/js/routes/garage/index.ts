@@ -399,10 +399,10 @@ show.form = showForm
 
 /**
 * @see \App\Http\Controllers\GarageController::edit
-* @see app/Http/Controllers/GarageController.php:0
+* @see app/Http/Controllers/GarageController.php:95
 * @route '/garage/vehicles/{vehicle}/edit'
 */
-export const edit = (args: { vehicle: string | number } | [vehicle: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const edit = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: edit.url(args, options),
     method: 'get',
 })
@@ -414,12 +414,16 @@ edit.definition = {
 
 /**
 * @see \App\Http\Controllers\GarageController::edit
-* @see app/Http/Controllers/GarageController.php:0
+* @see app/Http/Controllers/GarageController.php:95
 * @route '/garage/vehicles/{vehicle}/edit'
 */
-edit.url = (args: { vehicle: string | number } | [vehicle: string | number ] | string | number, options?: RouteQueryOptions) => {
+edit.url = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { vehicle: args }
+    }
+
+    if (typeof args === 'object' && !Array.isArray(args) && 'id' in args) {
+        args = { vehicle: args.id }
     }
 
     if (Array.isArray(args)) {
@@ -431,7 +435,9 @@ edit.url = (args: { vehicle: string | number } | [vehicle: string | number ] | s
     args = applyUrlDefaults(args)
 
     const parsedArgs = {
-        vehicle: args.vehicle,
+        vehicle: typeof args.vehicle === 'object'
+        ? args.vehicle.id
+        : args.vehicle,
     }
 
     return edit.definition.url
@@ -441,50 +447,50 @@ edit.url = (args: { vehicle: string | number } | [vehicle: string | number ] | s
 
 /**
 * @see \App\Http\Controllers\GarageController::edit
-* @see app/Http/Controllers/GarageController.php:0
+* @see app/Http/Controllers/GarageController.php:95
 * @route '/garage/vehicles/{vehicle}/edit'
 */
-edit.get = (args: { vehicle: string | number } | [vehicle: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+edit.get = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: edit.url(args, options),
     method: 'get',
 })
 
 /**
 * @see \App\Http\Controllers\GarageController::edit
-* @see app/Http/Controllers/GarageController.php:0
+* @see app/Http/Controllers/GarageController.php:95
 * @route '/garage/vehicles/{vehicle}/edit'
 */
-edit.head = (args: { vehicle: string | number } | [vehicle: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+edit.head = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: edit.url(args, options),
     method: 'head',
 })
 
 /**
 * @see \App\Http\Controllers\GarageController::edit
-* @see app/Http/Controllers/GarageController.php:0
+* @see app/Http/Controllers/GarageController.php:95
 * @route '/garage/vehicles/{vehicle}/edit'
 */
-const editForm = (args: { vehicle: string | number } | [vehicle: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+const editForm = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: edit.url(args, options),
     method: 'get',
 })
 
 /**
 * @see \App\Http\Controllers\GarageController::edit
-* @see app/Http/Controllers/GarageController.php:0
+* @see app/Http/Controllers/GarageController.php:95
 * @route '/garage/vehicles/{vehicle}/edit'
 */
-editForm.get = (args: { vehicle: string | number } | [vehicle: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+editForm.get = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: edit.url(args, options),
     method: 'get',
 })
 
 /**
 * @see \App\Http\Controllers\GarageController::edit
-* @see app/Http/Controllers/GarageController.php:0
+* @see app/Http/Controllers/GarageController.php:95
 * @route '/garage/vehicles/{vehicle}/edit'
 */
-editForm.head = (args: { vehicle: string | number } | [vehicle: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+editForm.head = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: edit.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'HEAD',
@@ -498,10 +504,10 @@ edit.form = editForm
 
 /**
 * @see \App\Http\Controllers\GarageController::update
-* @see app/Http/Controllers/GarageController.php:0
+* @see app/Http/Controllers/GarageController.php:116
 * @route '/garage/vehicles/{vehicle}'
 */
-export const update = (args: { vehicle: string | number } | [vehicle: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+export const update = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: update.url(args, options),
     method: 'put',
 })
@@ -513,12 +519,16 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\GarageController::update
-* @see app/Http/Controllers/GarageController.php:0
+* @see app/Http/Controllers/GarageController.php:116
 * @route '/garage/vehicles/{vehicle}'
 */
-update.url = (args: { vehicle: string | number } | [vehicle: string | number ] | string | number, options?: RouteQueryOptions) => {
+update.url = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { vehicle: args }
+    }
+
+    if (typeof args === 'object' && !Array.isArray(args) && 'id' in args) {
+        args = { vehicle: args.id }
     }
 
     if (Array.isArray(args)) {
@@ -530,7 +540,9 @@ update.url = (args: { vehicle: string | number } | [vehicle: string | number ] |
     args = applyUrlDefaults(args)
 
     const parsedArgs = {
-        vehicle: args.vehicle,
+        vehicle: typeof args.vehicle === 'object'
+        ? args.vehicle.id
+        : args.vehicle,
     }
 
     return update.definition.url
@@ -540,20 +552,20 @@ update.url = (args: { vehicle: string | number } | [vehicle: string | number ] |
 
 /**
 * @see \App\Http\Controllers\GarageController::update
-* @see app/Http/Controllers/GarageController.php:0
+* @see app/Http/Controllers/GarageController.php:116
 * @route '/garage/vehicles/{vehicle}'
 */
-update.put = (args: { vehicle: string | number } | [vehicle: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+update.put = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: update.url(args, options),
     method: 'put',
 })
 
 /**
 * @see \App\Http\Controllers\GarageController::update
-* @see app/Http/Controllers/GarageController.php:0
+* @see app/Http/Controllers/GarageController.php:116
 * @route '/garage/vehicles/{vehicle}'
 */
-const updateForm = (args: { vehicle: string | number } | [vehicle: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+const updateForm = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: update.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'PUT',
@@ -565,10 +577,10 @@ const updateForm = (args: { vehicle: string | number } | [vehicle: string | numb
 
 /**
 * @see \App\Http\Controllers\GarageController::update
-* @see app/Http/Controllers/GarageController.php:0
+* @see app/Http/Controllers/GarageController.php:116
 * @route '/garage/vehicles/{vehicle}'
 */
-updateForm.put = (args: { vehicle: string | number } | [vehicle: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+updateForm.put = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: update.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'PUT',
