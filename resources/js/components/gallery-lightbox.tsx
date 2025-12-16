@@ -1,7 +1,8 @@
+import React, { useEffect } from "react";
 import Lightbox from 'yet-another-react-lightbox';
 import 'yet-another-react-lightbox/styles.css';
-
 import Zoom from 'yet-another-react-lightbox/plugins/zoom';
+import { preloadImage } from "@/lib/preload-image";
 
 export type GallerySlide = {
     src: string;
@@ -24,6 +25,18 @@ export default function GalleryLightbox({
     onClose,
     onIndexChange,
 }: Props) {
+    useEffect(() => {
+        if (!open || slides.length === 0) return;
+
+        const current = slides[index]?.src;
+        const next = slides[index + 1]?.src;
+        const prev = slides[index - 1]?.src;
+
+        if (current) preloadImage(current);
+        if (next) preloadImage(next);
+        if (prev) preloadImage(prev);
+    }, [open, index, slides]);
+
     return (
         <Lightbox
             open={open}

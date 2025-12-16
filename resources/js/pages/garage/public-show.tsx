@@ -1,7 +1,8 @@
-import React, { useMemo, useState, ChangeEvent, FormEvent } from "react";
+import React, { useMemo, useState, ChangeEvent, FormEvent, useEffect } from 'react';
 import { Head, Link, router, useForm, usePage } from "@inertiajs/react";
 import { route } from "ziggy-js";
 import GalleryLightbox, { type GallerySlide } from "@/components/gallery-lightbox";
+import { preloadImage } from '@/lib/preload-image';
 
 type Owner = {
     id: number;
@@ -93,6 +94,12 @@ export default function PublicShow() {
             { preserveScroll: true }
         );
     }
+
+    useEffect(() => {
+        if (vehicle.hero_photo_url) preloadImage(vehicle.hero_photo_url);
+
+        photos.slice(0, 3).forEach((p) => preloadImage(p.image_url));
+    }, [vehicle.hero_photo_url, photos]);
 
     return (
         <div className="min-h-screen bg-stone-900 text-orange-50">
