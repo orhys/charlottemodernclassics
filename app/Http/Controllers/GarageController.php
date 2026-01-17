@@ -36,6 +36,33 @@ class GarageController extends Controller
         ]);
     }
 
+    public function create(Request $request)
+    {
+        return Inertia::render('garage/create');
+    }
+
+    public function store(Request $request)
+    {
+        $data = $request->validate([
+            'year' => ['nullable', 'string', 'max:4'],
+            'make' => ['required', 'string', 'max:255'],
+            'model' => ['required', 'string', 'max:255'],
+            'trim' => ['nullable', 'string', 'max:255'],
+            'nickname' => ['nullable', 'string', 'max:255'],
+            'status' => ['required', 'string', 'in:owned,sold,researching,looking_to_buy'],
+            'mileage' => ['nullable', 'integer', 'min:0'],
+            'purchase_date' => ['nullable', 'date'],
+            'primary_photo_url' => ['nullable', 'url', 'max:255'],
+            'notes' => ['nullable', 'string'],
+        ]);
+
+        $vehicle = $request->user()->vehicles()->create($data);
+
+        return redirect()
+            ->route('garage.show', $vehicle)
+            ->with('flash', ['message' => 'Vehicle added.']);
+    }
+
     public function show(Request $request, Vehicle $vehicle)
     {
         // View permission:
