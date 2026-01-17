@@ -45,6 +45,16 @@ type PageProps = {
 
 export default function PublicShow() {
     const { owner, vehicle, photos, can, flash } = usePage<PageProps>().props;
+    const mileageLabel =
+        typeof vehicle.mileage === "number"
+            ? `${vehicle.mileage.toLocaleString()} mi`
+            : null;
+    const purchaseDateLabel = vehicle.purchase_date
+        ? new Date(vehicle.purchase_date).toLocaleDateString("en-US", {
+              month: "short",
+              year: "numeric",
+          })
+        : null;
 
     // Lightbox
     const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -106,8 +116,8 @@ export default function PublicShow() {
         <div className="min-h-screen bg-stone-900 text-orange-50">
             <Head title={`${vehicle.year ?? ""} ${vehicle.make} ${vehicle.model} | ${owner.name}'s Garage`} />
 
-            <div className="max-w-6xl mx-auto px-4 py-8 space-y-8">
-                <div className="flex items-center justify-between">
+            <div className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:py-12">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <Link
                         href={route("public.garage.index", owner.garage_slug)}
                         className="text-xs uppercase tracking-wide text-stone-400 hover:text-orange-200"
@@ -119,7 +129,7 @@ export default function PublicShow() {
                     {can.update && (
                         <Link
                             href={route("garage.edit", vehicle.id)}
-                            className="text-xs font-semibold rounded-full px-4 py-2 bg-stone-800 border border-stone-700 hover:border-orange-300 hover:text-orange-100 transition"
+                            className="rounded-full border border-stone-700 bg-stone-800 px-4 py-2 text-xs font-semibold transition hover:border-orange-300 hover:text-orange-100"
                         >
                             Edit
                         </Link>
@@ -133,13 +143,13 @@ export default function PublicShow() {
                 )}
 
                 {/* Hero */}
-                <div className="rounded-3xl overflow-hidden border border-stone-800 bg-stone-950/60">
-                    <div className="aspect-[16/9] bg-stone-900">
+                <div className="overflow-hidden rounded-3xl border border-stone-800 bg-stone-950/60">
+                    <div className="aspect-[4/5] bg-stone-900 sm:aspect-[16/9]">
                         {vehicle.hero_photo_url ? (
                             <img
                                 src={vehicle.hero_photo_url}
                                 alt={`${vehicle.make} ${vehicle.model}`}
-                                className="w-full h-full object-cover"
+                                className="h-full w-full object-cover"
                                 loading="eager"
                                 decoding="async"
                             />
@@ -156,12 +166,34 @@ export default function PublicShow() {
                     <div className="text-[11px] uppercase tracking-[0.2em] text-stone-400">
                         {vehicle.status.replace("_", " ")}
                     </div>
-                    <h1 className="text-2xl font-black tracking-tight">
+                    <h1 className="text-2xl font-black tracking-tight sm:text-3xl">
                         {vehicle.year && <span>{vehicle.year} </span>}
                         {vehicle.make} {vehicle.model}
                     </h1>
                     {vehicle.trim && <p className="text-xs text-stone-300">{vehicle.trim}</p>}
                     {vehicle.nickname && <p className="text-xs italic text-stone-400">“{vehicle.nickname}”</p>}
+                </div>
+
+                <div className="rounded-2xl border border-stone-800 bg-stone-950/60 p-4">
+                    <div className="grid gap-3 text-xs text-stone-300 sm:grid-cols-3">
+                        <div className="space-y-1">
+                            <p className="text-[10px] uppercase tracking-[0.2em] text-stone-500">Status</p>
+                            <p className="font-semibold text-stone-100">{vehicle.status.replace("_", " ")}</p>
+                        </div>
+                        <div className="space-y-1">
+                            <p className="text-[10px] uppercase tracking-[0.2em] text-stone-500">Mileage</p>
+                            <p className="font-semibold text-stone-100">{mileageLabel ?? "—"}</p>
+                        </div>
+                        <div className="space-y-1">
+                            <p className="text-[10px] uppercase tracking-[0.2em] text-stone-500">Purchased</p>
+                            <p className="font-semibold text-stone-100">{purchaseDateLabel ?? "—"}</p>
+                        </div>
+                    </div>
+                    {vehicle.notes && (
+                        <div className="mt-4 border-t border-stone-800 pt-3 text-sm text-stone-300">
+                            {vehicle.notes}
+                        </div>
+                    )}
                 </div>
 
                 {/* Gallery */}
