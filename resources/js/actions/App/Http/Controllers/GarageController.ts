@@ -82,7 +82,7 @@ index.form = indexForm
 
 /**
 * @see \App\Http\Controllers\GarageController::create
-* @see app/Http/Controllers/GarageController.php:0
+* @see app/Http/Controllers/GarageController.php:39
 * @route '/garage/vehicles/create'
 */
 export const create = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -97,7 +97,7 @@ create.definition = {
 
 /**
 * @see \App\Http\Controllers\GarageController::create
-* @see app/Http/Controllers/GarageController.php:0
+* @see app/Http/Controllers/GarageController.php:39
 * @route '/garage/vehicles/create'
 */
 create.url = (options?: RouteQueryOptions) => {
@@ -106,7 +106,7 @@ create.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\GarageController::create
-* @see app/Http/Controllers/GarageController.php:0
+* @see app/Http/Controllers/GarageController.php:39
 * @route '/garage/vehicles/create'
 */
 create.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -116,7 +116,7 @@ create.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\GarageController::create
-* @see app/Http/Controllers/GarageController.php:0
+* @see app/Http/Controllers/GarageController.php:39
 * @route '/garage/vehicles/create'
 */
 create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -126,7 +126,7 @@ create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\GarageController::create
-* @see app/Http/Controllers/GarageController.php:0
+* @see app/Http/Controllers/GarageController.php:39
 * @route '/garage/vehicles/create'
 */
 const createForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -136,7 +136,7 @@ const createForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => 
 
 /**
 * @see \App\Http\Controllers\GarageController::create
-* @see app/Http/Controllers/GarageController.php:0
+* @see app/Http/Controllers/GarageController.php:39
 * @route '/garage/vehicles/create'
 */
 createForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -146,7 +146,7 @@ createForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\GarageController::create
-* @see app/Http/Controllers/GarageController.php:0
+* @see app/Http/Controllers/GarageController.php:39
 * @route '/garage/vehicles/create'
 */
 createForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -163,7 +163,7 @@ create.form = createForm
 
 /**
 * @see \App\Http\Controllers\GarageController::store
-* @see app/Http/Controllers/GarageController.php:0
+* @see app/Http/Controllers/GarageController.php:44
 * @route '/garage/vehicles'
 */
 export const store = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -178,7 +178,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\GarageController::store
-* @see app/Http/Controllers/GarageController.php:0
+* @see app/Http/Controllers/GarageController.php:44
 * @route '/garage/vehicles'
 */
 store.url = (options?: RouteQueryOptions) => {
@@ -187,7 +187,7 @@ store.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\GarageController::store
-* @see app/Http/Controllers/GarageController.php:0
+* @see app/Http/Controllers/GarageController.php:44
 * @route '/garage/vehicles'
 */
 store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -197,7 +197,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\GarageController::store
-* @see app/Http/Controllers/GarageController.php:0
+* @see app/Http/Controllers/GarageController.php:44
 * @route '/garage/vehicles'
 */
 const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -207,7 +207,7 @@ const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => 
 
 /**
 * @see \App\Http\Controllers\GarageController::store
-* @see app/Http/Controllers/GarageController.php:0
+* @see app/Http/Controllers/GarageController.php:44
 * @route '/garage/vehicles'
 */
 storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -219,7 +219,7 @@ store.form = storeForm
 
 /**
 * @see \App\Http\Controllers\GarageController::show
-* @see app/Http/Controllers/GarageController.php:39
+* @see app/Http/Controllers/GarageController.php:66
 * @route '/garage/vehicles/{vehicle}'
 */
 export const show = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -234,7 +234,7 @@ show.definition = {
 
 /**
 * @see \App\Http\Controllers\GarageController::show
-* @see app/Http/Controllers/GarageController.php:39
+* @see app/Http/Controllers/GarageController.php:66
 * @route '/garage/vehicles/{vehicle}'
 */
 show.url = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -267,7 +267,7 @@ show.url = (args: { vehicle: number | { id: number } } | [vehicle: number | { id
 
 /**
 * @see \App\Http\Controllers\GarageController::show
-* @see app/Http/Controllers/GarageController.php:39
+* @see app/Http/Controllers/GarageController.php:66
 * @route '/garage/vehicles/{vehicle}'
 */
 show.get = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -277,7 +277,7 @@ show.get = (args: { vehicle: number | { id: number } } | [vehicle: number | { id
 
 /**
 * @see \App\Http\Controllers\GarageController::show
-* @see app/Http/Controllers/GarageController.php:39
+* @see app/Http/Controllers/GarageController.php:66
 * @route '/garage/vehicles/{vehicle}'
 */
 show.head = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -287,7 +287,7 @@ show.head = (args: { vehicle: number | { id: number } } | [vehicle: number | { i
 
 /**
 * @see \App\Http\Controllers\GarageController::show
-* @see app/Http/Controllers/GarageController.php:39
+* @see app/Http/Controllers/GarageController.php:66
 * @route '/garage/vehicles/{vehicle}'
 */
 const showForm = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -297,7 +297,7 @@ const showForm = (args: { vehicle: number | { id: number } } | [vehicle: number 
 
 /**
 * @see \App\Http\Controllers\GarageController::show
-* @see app/Http/Controllers/GarageController.php:39
+* @see app/Http/Controllers/GarageController.php:66
 * @route '/garage/vehicles/{vehicle}'
 */
 showForm.get = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -307,7 +307,7 @@ showForm.get = (args: { vehicle: number | { id: number } } | [vehicle: number | 
 
 /**
 * @see \App\Http\Controllers\GarageController::show
-* @see app/Http/Controllers/GarageController.php:39
+* @see app/Http/Controllers/GarageController.php:66
 * @route '/garage/vehicles/{vehicle}'
 */
 showForm.head = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -324,7 +324,7 @@ show.form = showForm
 
 /**
 * @see \App\Http\Controllers\GarageController::edit
-* @see app/Http/Controllers/GarageController.php:96
+* @see app/Http/Controllers/GarageController.php:123
 * @route '/garage/vehicles/{vehicle}/edit'
 */
 export const edit = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -339,7 +339,7 @@ edit.definition = {
 
 /**
 * @see \App\Http\Controllers\GarageController::edit
-* @see app/Http/Controllers/GarageController.php:96
+* @see app/Http/Controllers/GarageController.php:123
 * @route '/garage/vehicles/{vehicle}/edit'
 */
 edit.url = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -372,7 +372,7 @@ edit.url = (args: { vehicle: number | { id: number } } | [vehicle: number | { id
 
 /**
 * @see \App\Http\Controllers\GarageController::edit
-* @see app/Http/Controllers/GarageController.php:96
+* @see app/Http/Controllers/GarageController.php:123
 * @route '/garage/vehicles/{vehicle}/edit'
 */
 edit.get = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -382,7 +382,7 @@ edit.get = (args: { vehicle: number | { id: number } } | [vehicle: number | { id
 
 /**
 * @see \App\Http\Controllers\GarageController::edit
-* @see app/Http/Controllers/GarageController.php:96
+* @see app/Http/Controllers/GarageController.php:123
 * @route '/garage/vehicles/{vehicle}/edit'
 */
 edit.head = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -392,7 +392,7 @@ edit.head = (args: { vehicle: number | { id: number } } | [vehicle: number | { i
 
 /**
 * @see \App\Http\Controllers\GarageController::edit
-* @see app/Http/Controllers/GarageController.php:96
+* @see app/Http/Controllers/GarageController.php:123
 * @route '/garage/vehicles/{vehicle}/edit'
 */
 const editForm = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -402,7 +402,7 @@ const editForm = (args: { vehicle: number | { id: number } } | [vehicle: number 
 
 /**
 * @see \App\Http\Controllers\GarageController::edit
-* @see app/Http/Controllers/GarageController.php:96
+* @see app/Http/Controllers/GarageController.php:123
 * @route '/garage/vehicles/{vehicle}/edit'
 */
 editForm.get = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -412,7 +412,7 @@ editForm.get = (args: { vehicle: number | { id: number } } | [vehicle: number | 
 
 /**
 * @see \App\Http\Controllers\GarageController::edit
-* @see app/Http/Controllers/GarageController.php:96
+* @see app/Http/Controllers/GarageController.php:123
 * @route '/garage/vehicles/{vehicle}/edit'
 */
 editForm.head = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -429,7 +429,7 @@ edit.form = editForm
 
 /**
 * @see \App\Http\Controllers\GarageController::update
-* @see app/Http/Controllers/GarageController.php:117
+* @see app/Http/Controllers/GarageController.php:144
 * @route '/garage/vehicles/{vehicle}'
 */
 export const update = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -444,7 +444,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\GarageController::update
-* @see app/Http/Controllers/GarageController.php:117
+* @see app/Http/Controllers/GarageController.php:144
 * @route '/garage/vehicles/{vehicle}'
 */
 update.url = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -477,7 +477,7 @@ update.url = (args: { vehicle: number | { id: number } } | [vehicle: number | { 
 
 /**
 * @see \App\Http\Controllers\GarageController::update
-* @see app/Http/Controllers/GarageController.php:117
+* @see app/Http/Controllers/GarageController.php:144
 * @route '/garage/vehicles/{vehicle}'
 */
 update.put = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -487,7 +487,7 @@ update.put = (args: { vehicle: number | { id: number } } | [vehicle: number | { 
 
 /**
 * @see \App\Http\Controllers\GarageController::update
-* @see app/Http/Controllers/GarageController.php:117
+* @see app/Http/Controllers/GarageController.php:144
 * @route '/garage/vehicles/{vehicle}'
 */
 const updateForm = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -502,7 +502,7 @@ const updateForm = (args: { vehicle: number | { id: number } } | [vehicle: numbe
 
 /**
 * @see \App\Http\Controllers\GarageController::update
-* @see app/Http/Controllers/GarageController.php:117
+* @see app/Http/Controllers/GarageController.php:144
 * @route '/garage/vehicles/{vehicle}'
 */
 updateForm.put = (args: { vehicle: number | { id: number } } | [vehicle: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
