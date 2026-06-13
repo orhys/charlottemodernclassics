@@ -41,10 +41,13 @@ export default function Welcome(): JSX.Element {
 
     // Trigger fade-in when success flash appears
     useEffect(() => {
-        if (flash?.success) {
-            setVisible(true)
-            const timer = setTimeout(() => setVisible(false), 4000) // fade-out after 4 s
-            return () => clearTimeout(timer)
+        if (!flash?.success) return
+
+        const raf = requestAnimationFrame(() => setVisible(true)) // defer so the fade-in transition runs
+        const timer = setTimeout(() => setVisible(false), 4000) // fade-out after 4 s
+        return () => {
+            cancelAnimationFrame(raf)
+            clearTimeout(timer)
         }
     }, [flash?.success])
 
