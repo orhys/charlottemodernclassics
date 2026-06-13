@@ -4,7 +4,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFo
 * @see app/Http/Controllers/PublicGarageController.php:49
 * @route '/garage/{user}/vehicles/{vehicle}'
 */
-export const show = (args: { user: string | { garage_slug: string }, vehicle: string | number } | [user: string | { garage_slug: string }, vehicle: string | number ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const show = (args: { user: string | number | { garage_slug: string | number }, vehicle: string | number } | [user: string | number | { garage_slug: string | number }, vehicle: string | number ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: show.url(args, options),
     method: 'get',
 })
@@ -19,7 +19,7 @@ show.definition = {
 * @see app/Http/Controllers/PublicGarageController.php:49
 * @route '/garage/{user}/vehicles/{vehicle}'
 */
-show.url = (args: { user: string | { garage_slug: string }, vehicle: string | number } | [user: string | { garage_slug: string }, vehicle: string | number ], options?: RouteQueryOptions) => {
+show.url = (args: { user: string | number | { garage_slug: string | number }, vehicle: string | number } | [user: string | number | { garage_slug: string | number }, vehicle: string | number ], options?: RouteQueryOptions) => {
     if (Array.isArray(args)) {
         args = {
             user: args[0],
@@ -47,7 +47,7 @@ show.url = (args: { user: string | { garage_slug: string }, vehicle: string | nu
 * @see app/Http/Controllers/PublicGarageController.php:49
 * @route '/garage/{user}/vehicles/{vehicle}'
 */
-show.get = (args: { user: string | { garage_slug: string }, vehicle: string | number } | [user: string | { garage_slug: string }, vehicle: string | number ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+show.get = (args: { user: string | number | { garage_slug: string | number }, vehicle: string | number } | [user: string | number | { garage_slug: string | number }, vehicle: string | number ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: show.url(args, options),
     method: 'get',
 })
@@ -57,7 +57,7 @@ show.get = (args: { user: string | { garage_slug: string }, vehicle: string | nu
 * @see app/Http/Controllers/PublicGarageController.php:49
 * @route '/garage/{user}/vehicles/{vehicle}'
 */
-show.head = (args: { user: string | { garage_slug: string }, vehicle: string | number } | [user: string | { garage_slug: string }, vehicle: string | number ], options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+show.head = (args: { user: string | number | { garage_slug: string | number }, vehicle: string | number } | [user: string | number | { garage_slug: string | number }, vehicle: string | number ], options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: show.url(args, options),
     method: 'head',
 })
@@ -67,7 +67,7 @@ show.head = (args: { user: string | { garage_slug: string }, vehicle: string | n
 * @see app/Http/Controllers/PublicGarageController.php:49
 * @route '/garage/{user}/vehicles/{vehicle}'
 */
-const showForm = (args: { user: string | { garage_slug: string }, vehicle: string | number } | [user: string | { garage_slug: string }, vehicle: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+const showForm = (args: { user: string | number | { garage_slug: string | number }, vehicle: string | number } | [user: string | number | { garage_slug: string | number }, vehicle: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: show.url(args, options),
     method: 'get',
 })
@@ -77,7 +77,7 @@ const showForm = (args: { user: string | { garage_slug: string }, vehicle: strin
 * @see app/Http/Controllers/PublicGarageController.php:49
 * @route '/garage/{user}/vehicles/{vehicle}'
 */
-showForm.get = (args: { user: string | { garage_slug: string }, vehicle: string | number } | [user: string | { garage_slug: string }, vehicle: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+showForm.get = (args: { user: string | number | { garage_slug: string | number }, vehicle: string | number } | [user: string | number | { garage_slug: string | number }, vehicle: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: show.url(args, options),
     method: 'get',
 })
@@ -87,7 +87,7 @@ showForm.get = (args: { user: string | { garage_slug: string }, vehicle: string 
 * @see app/Http/Controllers/PublicGarageController.php:49
 * @route '/garage/{user}/vehicles/{vehicle}'
 */
-showForm.head = (args: { user: string | { garage_slug: string }, vehicle: string | number } | [user: string | { garage_slug: string }, vehicle: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+showForm.head = (args: { user: string | number | { garage_slug: string | number }, vehicle: string | number } | [user: string | number | { garage_slug: string | number }, vehicle: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: show.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'HEAD',
@@ -104,7 +104,7 @@ show.form = showForm
 * @see app/Http/Controllers/PublicGarageController.php:11
 * @route '/garage/{user}'
 */
-export const index = (args: { user: string | { garage_slug: string } } | [user: string | { garage_slug: string } ] | string | { garage_slug: string }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const index = (args: { user: string | number | { garage_slug: string | number } } | [user: string | number | { garage_slug: string | number } ] | string | number | { garage_slug: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: index.url(args, options),
     method: 'get',
 })
@@ -119,7 +119,7 @@ index.definition = {
 * @see app/Http/Controllers/PublicGarageController.php:11
 * @route '/garage/{user}'
 */
-index.url = (args: { user: string | { garage_slug: string } } | [user: string | { garage_slug: string } ] | string | { garage_slug: string }, options?: RouteQueryOptions) => {
+index.url = (args: { user: string | number | { garage_slug: string | number } } | [user: string | number | { garage_slug: string | number } ] | string | number | { garage_slug: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { user: args }
     }
@@ -152,7 +152,7 @@ index.url = (args: { user: string | { garage_slug: string } } | [user: string | 
 * @see app/Http/Controllers/PublicGarageController.php:11
 * @route '/garage/{user}'
 */
-index.get = (args: { user: string | { garage_slug: string } } | [user: string | { garage_slug: string } ] | string | { garage_slug: string }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+index.get = (args: { user: string | number | { garage_slug: string | number } } | [user: string | number | { garage_slug: string | number } ] | string | number | { garage_slug: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: index.url(args, options),
     method: 'get',
 })
@@ -162,7 +162,7 @@ index.get = (args: { user: string | { garage_slug: string } } | [user: string | 
 * @see app/Http/Controllers/PublicGarageController.php:11
 * @route '/garage/{user}'
 */
-index.head = (args: { user: string | { garage_slug: string } } | [user: string | { garage_slug: string } ] | string | { garage_slug: string }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+index.head = (args: { user: string | number | { garage_slug: string | number } } | [user: string | number | { garage_slug: string | number } ] | string | number | { garage_slug: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: index.url(args, options),
     method: 'head',
 })
@@ -172,7 +172,7 @@ index.head = (args: { user: string | { garage_slug: string } } | [user: string |
 * @see app/Http/Controllers/PublicGarageController.php:11
 * @route '/garage/{user}'
 */
-const indexForm = (args: { user: string | { garage_slug: string } } | [user: string | { garage_slug: string } ] | string | { garage_slug: string }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+const indexForm = (args: { user: string | number | { garage_slug: string | number } } | [user: string | number | { garage_slug: string | number } ] | string | number | { garage_slug: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: index.url(args, options),
     method: 'get',
 })
@@ -182,7 +182,7 @@ const indexForm = (args: { user: string | { garage_slug: string } } | [user: str
 * @see app/Http/Controllers/PublicGarageController.php:11
 * @route '/garage/{user}'
 */
-indexForm.get = (args: { user: string | { garage_slug: string } } | [user: string | { garage_slug: string } ] | string | { garage_slug: string }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+indexForm.get = (args: { user: string | number | { garage_slug: string | number } } | [user: string | number | { garage_slug: string | number } ] | string | number | { garage_slug: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: index.url(args, options),
     method: 'get',
 })
@@ -192,7 +192,7 @@ indexForm.get = (args: { user: string | { garage_slug: string } } | [user: strin
 * @see app/Http/Controllers/PublicGarageController.php:11
 * @route '/garage/{user}'
 */
-indexForm.head = (args: { user: string | { garage_slug: string } } | [user: string | { garage_slug: string } ] | string | { garage_slug: string }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+indexForm.head = (args: { user: string | number | { garage_slug: string | number } } | [user: string | number | { garage_slug: string | number } ] | string | number | { garage_slug: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: index.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'HEAD',
