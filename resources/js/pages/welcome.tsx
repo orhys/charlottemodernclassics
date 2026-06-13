@@ -50,16 +50,16 @@ export default function Welcome(): JSX.Element {
 
     return (
         <div className="min-h-dvh bg-linear-to-b from-stone-700 to-stone-900">
-            <div className="mx-auto flex w-full max-w-md flex-col gap-8 px-4 py-12 sm:py-16">
+            <div className="mx-auto flex w-full max-w-md flex-col gap-8 px-4 sm:px-0 py-12 sm:py-16">
                 <div className="flex justify-center">
                     <img
                         src="https://charlotte-modern-classics.s3.us-east-1.amazonaws.com/logo/cmc-logo-cream.png" // update path to your logo
                         alt="Charlotte Modern Classics Logo"
-                        className="w-40"
+                        className="w-90"
                     />
                 </div>
                 <div className="space-y-3 text-center">
-                    <p className="text-2xl font-black text-orange-50 sm:text-3xl">
+                    <p className="text-xl font-black text-orange-50">
                         Join Our Newsletter
                     </p>
                     <p className="text-sm font-normal text-orange-50/90 sm:text-base">
