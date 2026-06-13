@@ -49,7 +49,7 @@ export default function Welcome(): JSX.Element {
     }, [flash?.success])
 
     return (
-        <div className="min-h-dvh bg-linear-to-b from-stone-700 to-stone-900">
+        <div className="flex min-h-dvh items-center justify-center bg-linear-to-b from-stone-700 to-stone-900">
             <div className="mx-auto flex w-full max-w-md flex-col gap-8 px-4 sm:px-0 py-12 sm:py-16">
                 <div className="flex justify-center">
                     <img
