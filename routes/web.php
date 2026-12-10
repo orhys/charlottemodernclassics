@@ -20,15 +20,17 @@ Route::post('/', [NewsletterSignupController::class, 'store'])
 
 Route::get('/thanks', fn() => Inertia::render('thanks'))->name('thanks');
 
-Route::prefix('email/campaign/')->group(function () {
-    Route::get('/cmc-welcome', function () {
+// Email preview for local development only: it renders a real subscriber's
+// unsubscribe link, so it must never be reachable in production.
+if (app()->environment('local')) {
+    Route::get('/email/campaign/cmc-welcome', function () {
         // grab the most recent signup, or fake one if none exist
         $signup = NewsletterSignup::latest()->first()
             ?? new NewsletterSignup(['email' => 'test@example.com']);
 
         return new WelcomeCmc($signup);
     });
-});
+}
 
 Route::get('/unsubscribe/{token}', NewsletterUnsubscribeController::class)
     ->name('newsletter.unsubscribe');
