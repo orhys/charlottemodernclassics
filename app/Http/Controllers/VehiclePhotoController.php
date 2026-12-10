@@ -7,6 +7,8 @@ use App\Models\VehiclePhoto;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
+use Intervention\Image\Drivers\Gd\Driver;
+use Intervention\Image\ImageManager;
 
 class VehiclePhotoController extends Controller
 {
