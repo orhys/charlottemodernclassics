@@ -12,7 +12,7 @@ class NewsletterSignupController extends Controller
     public function store(NewsletterSignupRequest $request)
     {
         try {
-            $signup = app(\App\Services\SubscribeToNewsletter::class)->handle(
+            app(\App\Services\SubscribeToNewsletter::class)->handle(
                 email: $request->string('email'),
                 consentIp: $request->ip(),
                 userAgent: $request->userAgent(),
@@ -23,7 +23,7 @@ class NewsletterSignupController extends Controller
             return back()->withErrors(['email' => 'This email is already subscribed.'])->withInput();
         }
 
-        return redirect()->route('thanks', ['email' => $signup->email])
+        return redirect()->route('thanks')
             ->with('success', 'Thanks for signing up to receive our newsletters!');
     }
 }

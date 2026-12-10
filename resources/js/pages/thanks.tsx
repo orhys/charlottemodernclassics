@@ -1,9 +1,8 @@
 import React, { JSX } from 'react'
-import { Head, Link, usePage } from '@inertiajs/react'
+import { Head, usePage } from '@inertiajs/react'
 
 export default function Thanks(): JSX.Element {
-    const { flash } = usePage().props as any
-    const emailParam = new URLSearchParams(window.location.search).get('email')
+    const { flash } = usePage<{ flash?: { success?: string } }>().props
 
     return (
         <div className="flex h-dvh items-center justify-center bg-linear-to-b from-stone-700 to-stone-900 px-8">
